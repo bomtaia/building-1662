@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script>try{const p=JSON.parse(localStorage.getItem("b1662-ui")||"{}");if(p.theme)document.documentElement.dataset.theme=p.theme;if(p.lang==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}}catch(e){}</script>
+<script>document.documentElement.dataset.theme="dark";try{const p=JSON.parse(localStorage.getItem("b1662-ui")||"{}");document.documentElement.dataset.theme=p.theme||"dark";if(p.lang==="ar"){document.documentElement.lang="ar";document.documentElement.dir="rtl"}}catch(e){}</script>
 <style>
 /* VOICE work: a building's spend ledger the owner checks on his phone
    IDEA a finance app's wallet screen (the reference): one lime summary card, then a grid of small tiles
@@ -350,7 +350,7 @@ const setSync=k=>{syncKey=k;$("sync").textContent=t(k)};
 
 const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
 const MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
-const isDark=()=>UI.theme?UI.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+const isDark=()=>UI.theme?UI.theme==="dark":true;
 
 let expTot=0;
 const hero=()=>{
