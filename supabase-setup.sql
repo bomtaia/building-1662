@@ -12,7 +12,7 @@ create table if not exists public.admins (
 );
 
 -- CHANGE ME: the email you will sign in with (lower case)
-insert into public.admins (email) values ('your.email@example.com')
+insert into public.admins (email) values ('bomtaia@gmail.com')
 on conflict do nothing;
 
 alter table public.state enable row level security;
