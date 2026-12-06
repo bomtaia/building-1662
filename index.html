@@ -296,7 +296,7 @@ const EXP=[
 {r:"MAN-003",d:"2026-12-05",desc:{en:"2 workers (supervisor: Mofidul Islam)",ar:"عاملين (المشرف: مفيد الإسلام)"},t:"Labor",a:2*W,s:"Unpaid",n:{en:"2 × 12 BHD a day. Supervisor is on a monthly salary",ar:"٢ × ١٢ د.ب في اليوم. المشرف براتب شهري"}},
 {r:"INV-1221",d:"2026-12-05",desc:{en:"Workers' food",ar:"طعام العمالة"},t:"Services",a:1,s:"Paid",n:{en:"Wahat Al Jumbo restaurant, invoice 1221 (no date on it)",ar:"مطعم واحة الجامبو، فاتورة ١٢٢١ (بدون تاريخ)"}},
 {r:"INV-1223",d:"2026-12-05",desc:{en:"Workers' food",ar:"طعام العمالة"},t:"Services",a:2.4,s:"Paid",n:{en:"Wahat Al Jumbo restaurant, invoice 1223",ar:"مطعم واحة الجامبو، فاتورة ١٢٢٣"}},
-{r:"SK-17877",d:"2026-12-06",desc:{en:"Garbage skip 2",ar:"حاوية قمامة ٢"},t:"Services",a:18,s:"Paid",n:{en:"Jabal Sanad building cleaning (containers), invoice SK 17877",ar:"جبل سند لتنظيف المباني (الحاويات)، فاتورة SK 17877"}},
+{r:"SK-17877",d:"2026-12-06",desc:{en:"Garbage skip 2",ar:"حاوية قمامة ٢"},t:"Services",a:18,s:"Paid",img:["static/receipts/SK-17877.jpg"],n:{en:"Jabal Sanad building cleaning (containers), invoice SK 17877",ar:"جبل سند لتنظيف المباني (الحاويات)، فاتورة SK 17877"}},
 {r:"INV-1227",d:"2026-12-06",desc:{en:"Workers' food",ar:"طعام العمالة"},t:"Services",a:2.4,s:"Paid",n:{en:"Wahat Al Jumbo restaurant, invoice 1227",ar:"مطعم واحة الجامبو، فاتورة ١٢٢٧"}},
 {r:"MAN-005",d:"2026-12-06",desc:{en:"2 workers",ar:"عاملين"},t:"Labor",a:2*W,s:"Unpaid",n:{en:"2 × 12 BHD a day",ar:"٢ × ١٢ د.ب في اليوم"}}
 ];
@@ -354,11 +354,14 @@ const isNR=k=>k in ST.norec?!!ST.norec[k]:!!EXPNR[k];
 const recs=k=>Array.isArray(ST.rec[k])?ST.rec[k].filter(r=>r&&typeof r.id==="string"&&/^[A-Za-z0-9_./-]{8,160}$/.test(r.id)&&!r.id.includes("..")):[];
 const upMsg={};
 const CLIP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.5l-8.5 8.5a5 5 0 0 1-7-7L14 5.5a3.5 3.5 0 0 1 5 5L10.5 19a2 2 0 0 1-3-3L15 8.5"/></svg>';
-const recHTML=k=>{const r=recs(k),nr=isNR(k);
-return r.map((x,i)=>`<span class="th" role="button" tabindex="0" data-view="${esc(k)}" data-i="${i}">${x.t==="pdf"?"PDF":`<img src="${esc(rurl(x.id))}" alt="" loading="lazy">`}${canUp?`<button class="x" data-rm="${esc(k)}" data-i="${i}" aria-label="${esc(t("rmAsk"))}">✕</button>`:""}</span>`).join("")+
+const SREC={};EXP.forEach(x=>{if(x.img)SREC["e-"+x.r]=x.img.map(p=>({id:p,t:"img"}))});
+const srecs=k=>SREC[k]||[];
+const arecs=k=>[...srecs(k),...recs(k)];
+const recHTML=k=>{const r=recs(k),nr=isNR(k),sr=srecs(k);
+return sr.map((x,i)=>`<span class="th" role="button" tabindex="0" data-views="${esc(k)}" data-i="${i}"><img src="${esc(x.id)}" alt="" loading="lazy"></span>`).join("")+r.map((x,i)=>`<span class="th" role="button" tabindex="0" data-view="${esc(k)}" data-i="${i}">${x.t==="pdf"?"PDF":`<img src="${esc(rurl(x.id))}" alt="" loading="lazy">`}${canUp?`<button class="x" data-rm="${esc(k)}" data-i="${i}" aria-label="${esc(t("rmAsk"))}">✕</button>`:""}</span>`).join("")+
 (canUp?`<label class="att">${CLIP}<span>${esc(t("addRec"))}</span><input type="file" accept="image/*,application/pdf" data-up="${esc(k)}"></label>`:"")+
-(r.length?"":`<label class="nr${nr?" on":""}"><input type="checkbox" data-nr="${esc(k)}" ${nr?"checked":""}>${esc(t("noRec"))}</label>`)+
-(r.length?`<span class="ok">${esc(t("hasRec"))}</span>`:nr?"":`<span class="miss">${esc(t("missing"))}</span>`)+
+(r.length||sr.length?"":`<label class="nr${nr?" on":""}"><input type="checkbox" data-nr="${esc(k)}" ${nr?"checked":""}>${esc(t("noRec"))}</label>`)+
+(r.length||sr.length?`<span class="ok">${esc(t("hasRec"))}</span>`:nr?"":`<span class="miss">${esc(t("missing"))}</span>`)+
 (upMsg[k]?`<span class="rmsg">${esc(t(upMsg[k]))}</span>`:"")};
 const okId=r=>r&&typeof r.id==="string"&&/^[A-Za-z0-9_./-]{8,160}$/.test(r.id)&&!r.id.includes("..");
 const phs=k=>Array.isArray(ST.ph[k])?ST.ph[k].filter(okId):[];
@@ -411,7 +414,7 @@ G.forEach(([k,,items])=>{let s=0;items.forEach((_,i)=>{const id=k+"-"+(i+1);s+=n
 expTot=tot;
 $("m-tot").textContent=f(tot);$("ex").textContent=f(tot);
 $("m-pr").textContent=pr+" / "+ids.length;$("m-dn").textContent=dn+" / "+ids.length;
-$("m-ms").textContent=ids.filter(id=>ST.done[id]&&!recs(id).length&&!isNR(id)).length;
+$("m-ms").textContent=ids.filter(id=>ST.done[id]&&!arecs(id).length&&!isNR(id)).length;
 const mx=Math.max(...Object.values(by),0);
 $("l-ex").innerHTML=pr?`<div class="box">${G.map(([k,name])=>`<div class="loc"><span>${esc(name[L()])}</span><span class="tr"><i style="width:${mx?by[k]/mx*100:0}%"></i></span><span class="num">${f(by[k])}</span></div>`).join("")}<div class="foot"><span>${esc(t("totalExp"))}</span><span class="num">${f(tot)} ${esc(t("cur"))}</span></div></div>`:`<div class="empty">${esc(t("emptyEx"))}</div>`;
 hero();
@@ -477,7 +480,7 @@ host.addEventListener("click",e=>{const x=e.target.closest("[data-rm]");
 if(x){e.stopPropagation();const k=x.dataset.rm,i=+x.dataset.i,key=k+"#"+i;
 if(!rmT[key]){rmT[key]=setTimeout(()=>{delete rmT[key];paintRec(k)},3000);x.classList.add("ask");x.textContent=t("rmAsk");return}
 clearTimeout(rmT[key]);delete rmT[key];const r=recs(k),gone=r[i];r.splice(i,1);ST.rec[k]=r;paint();save();if(gone)sb.storage.from("receipts").remove([gone.id]).catch(()=>{});return}
-const v=e.target.closest("[data-view]");if(v)openLb(v.dataset.view,+v.dataset.i)});
+const v=e.target.closest("[data-view]");if(v)openLb(v.dataset.view,+v.dataset.i);const vs=e.target.closest("[data-views]");if(vs){const r=srecs(vs.dataset.views)[+vs.dataset.i];if(r){$("lbc").innerHTML=`<img src="${esc(rurl(r.id))}" alt="">`;$("lb").hidden=false;$("lbx").focus()}}});
 host.addEventListener("keydown",e=>{const v=e.target.closest&&e.target.closest("[data-view]");if(v&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openLb(v.dataset.view,+v.dataset.i)}});
 const openLb=(k,i)=>{const r=recs(k)[i];if(!r)return;const u=rurl(r.id);$("lbc").innerHTML=r.t==="pdf"?`<a href="${esc(u)}" target="_blank" rel="noopener">PDF ↗</a>`:`<img src="${esc(u)}" alt="">`;$("lb").hidden=false;$("lbx").focus()};
 const closeLb=()=>{$("lb").hidden=true;$("lbc").innerHTML=""};
@@ -486,7 +489,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("lb").hidden)clo
 const downloads={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:"saved"}}};
 const loadX=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";sc.onload=()=>window.XLSX?ok(window.XLSX):no();sc.onerror=no;document.head.appendChild(sc)});
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const recStat=k=>recs(k).length?t("x_att")+" ("+recs(k).length+")":isNR(k)?t("noRec"):t("missing");
+const recStat=k=>arecs(k).length?t("x_att")+" ("+arecs(k).length+")":isNR(k)?t("noRec"):t("missing");
 const buildWb=X=>{
 const ar=L()==="ar",li=ar?1:0,link=id=>rurl(id);
 const mk=(rows,widths,moneyCols,linkCol)=>{const ws=X.utils.aoa_to_sheet(rows);ws["!cols"]=widths.map(w=>({wch:w}));
@@ -495,17 +498,17 @@ for(let r=1;r<=rg.e.r;r++){(moneyCols||[]).forEach(c=>{const a=X.utils.encode_ce
 if(linkCol!=null)for(let r=1;r<=rg.e.r;r++){const a=X.utils.encode_cell({r,c:linkCol});const v=ws[a]&&ws[a].v;if(v&&/^https:\/\//.test(String(v).split("\n")[0]))ws[a].l={Target:String(v).split("\n")[0]}}
 ws["!autofilter"]={ref:X.utils.encode_range({r:0,c:0},{r:Math.max(rg.e.r,0),c:rg.e.c})};return ws};
 const by={};let tot=0;G.forEach(([k,,items])=>{let s2=0;items.forEach((_,i)=>s2+=num(ST.cost[k+"-"+(i+1)]));by[k]=s2;tot+=s2});
-const doneN=ids.filter(id=>ST.done[id]).length,missN=ids.filter(id=>ST.done[id]&&!recs(id).length&&!isNR(id)).length+EXP.filter(x=>!recs("e-"+x.r).length&&!isNR("e-"+x.r)).length;
+const doneN=ids.filter(id=>ST.done[id]).length,missN=ids.filter(id=>ST.done[id]&&!arecs(id).length&&!isNR(id)).length+EXP.filter(x=>!arecs("e-"+x.r).length&&!isNR("e-"+x.r)).length;
 const summary=[[t("x_item"),t("x_val")],[t("x_bld"),t("title")+", "+t("addr")],[t("x_gen"),today()],
 [t("spent"),sum(EXP,x=>x.s==="Paid")],[t("paidW"),sum(EXP,x=>x.t==="Labor"&&x.s==="Paid")],[t("owed"),sum(EXP,x=>x.t==="Labor"&&x.s==="Unpaid")],
 [t("items"),sum(EXP,x=>x.t==="Items")],[t("services"),sum(EXP,x=>x.t==="Services")],[t("x_totExp"),EXP.reduce((a,x)=>a+x.a,0)],
 [t("expRep"),tot],[t("x_jobsDone"),doneN+" / "+ids.length],[t("missC"),missN]];
 const ws1=mk(summary,[34,34],[]);["B4","B5","B6","B7","B8","B9","B10"].forEach(a=>{if(ws1[a])ws1[a].z="#,##0.000"});delete ws1["!autofilter"];
 const sorted=[...EXP].sort((a,b)=>(a.d||"").localeCompare(b.d||""));
-const exp=[[t("x_rno"),t("x_date"),t("x_desc"),t("x_type"),t("x_amt"),t("x_status"),t("x_rec"),t("x_links"),t("x_notes")]].concat(sorted.map(x=>[x.r,x.d||"",x.desc[L()],t(x.t),x.a,t(x.s),recStat("e-"+x.r),recs("e-"+x.r).map(r=>link(r.id)).join("\n"),x.n?x.n[L()]:""]));
+const exp=[[t("x_rno"),t("x_date"),t("x_desc"),t("x_type"),t("x_amt"),t("x_status"),t("x_rec"),t("x_links"),t("x_notes")]].concat(sorted.map(x=>[x.r,x.d||"",x.desc[L()],t(x.t),x.a,t(x.s),recStat("e-"+x.r),arecs("e-"+x.r).map(r=>link(r.id)).join("\n"),x.n?x.n[L()]:""]));
 exp.push(["","",t("totRec"),"",EXP.reduce((a,x)=>a+x.a,0),"","","",""]);
 const mt=[[t("x_loc1"),t("x_job"),t("x_cost"),t("x_done"),t("x_rec"),t("x_links"),t("phLbl")]];
-G.forEach(([k,name,items])=>items.forEach((it,i)=>{const id=k+"-"+(i+1),c=ST.cost[id];mt.push([name[L()],it[li],(c??"")===""?"":num(c),ST.done[id]?t("x_yes"):t("x_no"),ST.done[id]?recStat(id):"",recs(id).map(r=>link(r.id)).join("\n"),phs(id).map(r=>link(r.id)).join("\n")])}));
+G.forEach(([k,name,items])=>items.forEach((it,i)=>{const id=k+"-"+(i+1),c=ST.cost[id];mt.push([name[L()],it[li],(c??"")===""?"":num(c),ST.done[id]?t("x_yes"):t("x_no"),ST.done[id]?recStat(id):"",arecs(id).map(r=>link(r.id)).join("\n"),phs(id).map(r=>link(r.id)).join("\n")])}));
 mt.push(["",t("totalExp"),tot,"","","",""]);
 const loc=[[t("x_loc1"),t("x_cost")]].concat(G.map(([k,name])=>[name[L()],by[k]]));loc.push([t("totalExp"),tot]);
 const rt=[[t("who"),t("amount"),t("per")]].concat(RATES.map(x=>[x.who[L()],x.amt,t(x.per)]));
@@ -535,7 +538,7 @@ const doneDay=[];G.forEach(([k,name,items])=>items.forEach((it,i)=>{const id=k+"
 const doneN=ids.filter(id=>ST.done[id]).length;
 const open=G.map(([k,name,items])=>{const n=items.length,d=items.filter((_,i)=>ST.done[k+"-"+(i+1)]).length;return[name[L()],d,n]});
 const mr=matRows();
-const rs=k=>recs(k).length?`<span class="ok">${esc(t("hasRec"))}</span>`:isNR(k)?esc(t("noRec")):`<span class="ms">${esc(t("missing"))}</span>`;
+const rs=k=>arecs(k).length?`<span class="ok">${esc(t("hasRec"))}</span>`:isNR(k)?esc(t("noRec")):`<span class="ms">${esc(t("missing"))}</span>`;
 return `<div class="rh"><div><h1>${esc(t("r_title"))}</h1><p>${esc(t("title"))} · ${esc(t("addr"))}</p></div><div class="rd"><b>${esc(fd(day))}</b></div></div>
 <div class="k"><div><small>${esc(t("r_today"))}</small><b class="num">${f(dayTot)}</b> ${cur}</div><div><small>${esc(t("r_owed"))}</small><b class="num">${f(sum(EXP,x=>x.t==="Labor"&&x.s==="Unpaid"))}</b> ${cur}</div><div><small>${esc(t("r_spentAll"))}</small><b class="num">${f(sum(EXP,x=>x.s==="Paid"))}</b> ${cur}</div><div><small>${esc(t("r_jobs"))}</small><b class="num">${doneN} / ${ids.length}</b></div></div>
 <h2>${esc(t("r_expDay"))}</h2>${dayExp.length?`<table><thead><tr><th>${esc(t("x_desc"))}</th><th>${esc(t("x_type"))}</th><th>${esc(t("x_status"))}</th><th>${esc(t("r_rec"))}</th><th class="r">${esc(t("x_amt"))}</th></tr></thead><tbody>${dayExp.map(x=>`<tr><td>${esc(x.desc[L()])}${x.n?`<br><span style="color:#6d6a78;font-weight:300;font-size:11.5px">${esc(x.n[L()])}</span>`:""}</td><td>${esc(t(x.t))}</td><td>${esc(t(x.s))}</td><td>${rs("e-"+x.r)}</td><td class="r num">${f(x.a)}</td></tr>`).join("")}<tr class="t"><td colspan="4">${esc(t("r_day"))}</td><td class="r num">${f(dayTot)}</td></tr></tbody></table>`:`<div class="em">${esc(t("r_none"))}</div>`}
@@ -573,7 +576,7 @@ applyLang();show(location.hash.slice(1));
 
 const CFG=window.APP_CONFIG||{};
 const sb=window.supabase&&CFG.SUPABASE_URL?window.supabase.createClient(CFG.SUPABASE_URL,CFG.SUPABASE_ANON_KEY):null;
-const rurl=id=>(CFG.SUPABASE_URL||"")+"/storage/v1/object/public/receipts/"+id.split("/").map(encodeURIComponent).join("/");
+const rurl=id=>id.startsWith("static/")?new URL(id,location.href).href:(CFG.SUPABASE_URL||"")+"/storage/v1/object/public/receipts/"+id.split("/").map(encodeURIComponent).join("/");
 $("dl").hidden=false;
 let session=null,lmode="in";
 const openLogin=()=>{const r=!!session;lmode=r?"out":"in";$("lt").textContent=r?t("lo_t"):t("li_t");$("lp").textContent=r?(session.user.email||""):t("li_p");$("lemail").hidden=r;$("lemail").required=!r;$("lgo").textContent=r?t("lo_go"):t("li_go");$("lno").textContent=t("li_cancel");$("lmsg").textContent=r&&ro?t("not_admin"):"";$("login").hidden=false};
