@@ -350,7 +350,8 @@ const EXP=[
 ];
 const PAY=[
 {ref:"BP1796565058RZO5",d:"2026-12-06",a:109.8,via:{en:"BenefitPay, Fawri+",ar:"بنفت بي، فوري+"},to:{en:"Mofijul Islam (supervisor)",ar:"مفيد الإسلام (المشرف)"},n:{en:"Riffa building works. Settles all expenses up to 6 Dec",ar:"أعمال بناية الرفاع. يسدد كل المصاريف لين ٦ ديسمبر"},img:["static/receipts/PAY-2026-12-06.jpg"]},
-{ref:"BP1796669171FCPN",d:"2026-12-07",a:60,via:{en:"BenefitPay, Fawri+",ar:"بنفت بي، فوري+"},to:{en:"Mofijul Islam (supervisor)",ar:"مفيد الإسلام (المشرف)"},n:{en:"Riffa building generator",ar:"مولد بناية الرفاع"},img:["static/receipts/PAY-2026-12-07.jpg"]}
+{ref:"BP1796669171FCPN",d:"2026-12-07",a:60,via:{en:"BenefitPay, Fawri+",ar:"بنفت بي، فوري+"},to:{en:"Mofijul Islam (supervisor)",ar:"مفيد الإسلام (المشرف)"},n:{en:"Riffa building generator",ar:"مولد بناية الرفاع"},img:["static/receipts/PAY-2026-12-07.jpg"]},
+{ref:"BP1796721253ZDH9",d:"2026-12-08",a:64.335,covers:["ARSH-Q26-698","VARY-134657"],via:{en:"BenefitPay, Fawri+",ar:"بنفت بي، فوري+"},to:{en:"Mofijul Islam (supervisor)",ar:"مفيد الإسلام (المشرف)"},n:{en:"Rifaa building. Covers Al Arsh 60.335 and Vary drill bits 4.000",ar:"بناية الرفاع. يغطي العرش ٦٠٫٣٣٥ وريش الدريل من التنوع ٤٫٠٠٠"},img:["static/receipts/PAY-2026-12-08.jpg"]}
 ];
 const G=[
 ["all",{en:"All apartments",ar:"كل الشقق"},[["General cleaning","تنظيف عام"],["Change main door lock","تغيير قفل الباب الرئيسي"],["Painting as needed","صباغة حسب الاحتياج"]]],
@@ -406,8 +407,10 @@ const isNR=k=>k in ST.norec?!!ST.norec[k]:!!EXPNR[k];
 const recs=k=>Array.isArray(ST.rec[k])?ST.rec[k].filter(r=>r&&typeof r.id==="string"&&/^[A-Za-z0-9_./-]{8,160}$/.test(r.id)&&!r.id.includes("..")):[];
 const upMsg={};
 const CLIP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.5l-8.5 8.5a5 5 0 0 1-7-7L14 5.5a3.5 3.5 0 0 1 5 5L10.5 19a2 2 0 0 1-3-3L15 8.5"/></svg>';
-{EXP.forEach(x=>{if(x.direct){x.paid=x.a;x.s="Paid"}});const byDate=[...EXP].filter(x=>!x.direct).sort((a,b)=>(a.d||"0000").localeCompare(b.d||"0000"));let left=PAY.reduce((a,p)=>a+p.a,0);
-byDate.forEach(x=>{const p=Math.max(0,Math.min(x.a,Math.round(left*1000)/1000));x.paid=p;left-=p;x.s=p>=x.a-1e-9?"Paid":p>0?"Part":"Unpaid"})}
+{EXP.forEach(x=>{x.paid=x.direct?x.a:0});let pool=0;
+PAY.forEach(p=>{let left=p.a;(p.covers||[]).forEach(r=>{const x=EXP.find(e=>e.r===r&&!e.direct);if(!x)return;const take=Math.min(x.a-x.paid,left);x.paid=Math.round((x.paid+take)*1000)/1000;left-=take});pool+=left});
+[...EXP].filter(x=>!x.direct).sort((a,b)=>(a.d||"0000").localeCompare(b.d||"0000")).forEach(x=>{const take=Math.max(0,Math.min(x.a-x.paid,Math.round(pool*1000)/1000));x.paid=Math.round((x.paid+take)*1000)/1000;pool-=take});
+EXP.forEach(x=>{x.s=x.paid>=x.a-1e-9?"Paid":x.paid>0?"Part":"Unpaid"})}
 const paidAll=()=>PAY.reduce((a,p)=>a+p.a,0)+EXP.filter(x=>x.direct).reduce((a,x)=>a+x.a,0);
 const ledger=()=>{const ev=[...EXP.map(x=>({key:"e-"+x.r,d:x.d,k:0,desc:x.desc[L()]+" ("+x.r+")",exp:x.a,pay:0})),...EXP.filter(x=>x.direct).map(x=>({key:"e-"+x.r,d:x.d,k:1,desc:x.direct[L()]+" ("+x.r+")",exp:0,pay:x.a})),...PAY.map(p=>({key:"p-"+p.ref,d:p.d,k:1,desc:p.to[L()]+" · "+p.via[L()]+" ("+p.ref+")",exp:0,pay:p.a}))].sort((a,b)=>(a.d||"0000").localeCompare(b.d||"0000")||a.k-b.k);let bal=0;ev.forEach(e=>{bal=Math.round((bal+e.exp-e.pay)*1000)/1000;e.bal=bal});return ev};
 const SREC={};EXP.forEach(x=>{if(x.img)SREC["e-"+x.r]=x.img.map(p=>({id:p,t:"img"}))});PAY.forEach(p=>{SREC["p-"+p.ref]=p.img.map(q=>({id:q,t:"img"}))});
