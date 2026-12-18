@@ -518,10 +518,12 @@ const MAT_B=[
 ["ac",{en:"AC outdoor unit",ar:"يونت مكيف خارجي"},{f21:3}]
 ];
 /* ===== Ras Zuwayed workshop and workers' housing: separate account ===== */
-const RATES_RZ=[{who:{en:"Worker",ar:"العامل"},amt:12,per:"Day"}];
+const RATES_RZ=[{who:{en:"Cleaning contractor (Menat Khan), paid daily",ar:"مقاول التنظيف (مينات خان)، يندفع له يومياً"},amt:100,per:"Day"}];
 const EXP_RZ=[
+{r:"RZ-CLEAN-01",d:"2026-12-17",desc:{en:"Cleaning contract: Menat Khan",ar:"عقد التنظيفات: مينات خان"},t:"Labor",a:800,nr:true,n:{en:"Cleaning works contract, total 800.000. Paid 100.000 at the end of each working day. No invoice",ar:"عقد أعمال تنظيفات بقيمة ٨٠٠٫٠٠٠. يندفع له ١٠٠٫٠٠٠ نهاية كل يوم عمل. بدون فاتورة"}}
 ];
 const PAY_RZ=[
+{ref:"BP17975266977UAH",d:"2026-12-17",a:100,via:{en:"BenefitPay, Fawri+",ar:"بنفت بي، فوري+"},to:{en:"Menat Khan (cleaning contractor)",ar:"مينات خان (مقاول التنظيف)"},n:{en:"Ras Zuwayed cleaning contract, day 1",ar:"عقد تنظيف راس زويد، اليوم الأول"},img:["static/receipts/RZ-PAY-2026-12-17.jpg"]}
 ];
 const G_RZ=[
 ["ws",{en:"Workshop",ar:"الورشة"},[]],
@@ -531,7 +533,7 @@ const MAT_RZ=[
 ];
 const RATES=RZ?RATES_RZ:RATES_B,EXP=RZ?EXP_RZ:EXP_B,PAY=RZ?PAY_RZ:PAY_B,G=RZ?G_RZ:G_B,MAT=RZ?MAT_RZ:MAT_B;
 const SID=RZ?"rz":"maint";
-if(RZ){Object.assign(T.en,{title:"Ras Zuwayed",addr:"Workshop and workers\' housing"});Object.assign(T.ar,{title:"راس زويد",addr:"الورشة وسكن العمال"});document.title="Ras Zuwayed workshop";}
+if(RZ){Object.assign(T.en,{title:"Ras Zuwayed",addr:"Workshop and workers\' housing"});Object.assign(T.ar,{title:"راس زويد",addr:"الورشة وسكن العمال"});document.title="Ras Zuwayed workshop";Object.assign(T.en,{dueM:"To pay Menat Khan",dueLab:"Of which labor:",paySub:"Money sent to Menat Khan for the cleaning contract.",payAdv:"Advance with contractor",payT:"Transfers to the contractor",x_owedNow:"Still owed to the contractor (today)"});Object.assign(T.ar,{dueM:"المطلوب ندفعه لمينات خان",dueLab:"منها أجور:",paySub:"المبالغ اللي انحولت لمينات خان عشان عقد التنظيفات.",payAdv:"زيادة عند المقاول",payT:"التحويلات للمقاول",x_owedNow:"الباقي للمقاول (اليوم)"});}
 const FL=G.filter(g=>g[0]!=="all").map(g=>[g[0],g[1]]);
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
