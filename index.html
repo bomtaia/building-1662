@@ -435,7 +435,7 @@ select.fq{font-weight:500;font-size:16px;font-family:inherit;color:var(--pur);ba
 .st tfoot tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;padding:10px 4px}.st tfoot td{padding:0;text-align:start}.st tfoot td:first-child{display:none}.st tfoot td:nth-child(2){grid-column:1/-1}}
 </style>
 <section class="panel" id="statement" hidden><h2 data-t="tSt">Statement</h2><p class="sub" data-t="stSub">Every expense and every payment in date order. Payments settle the oldest expenses first; the balance is what is still owed.</p><div class="bal" id="st-bal"></div><div class="box" style="overflow-x:auto"><table class="st"><thead><tr><th data-t="x_date">Date</th><th data-t="x_desc">Description</th><th class="r" data-t="stExp">Expense</th><th class="r" data-t="stPay">Paid</th><th class="r" data-t="stBal">Balance</th></tr></thead><tbody id="l-st"></tbody><tfoot id="f-st"></tfoot></table></div></section>
-<section class="panel" id="damage" hidden><h2 data-t="tDm">Damage report</h2><p class="sub" data-t="dmSub">Photos of the damage found, common areas first, then each flat.</p><div id="l-dm"></div></section>
+<section class="panel" id="damage" hidden><h2 data-t="tDm">Damage report</h2><p class="sub" data-t="dmSub">Photos of the damage found, common areas first, then each flat.</p><div class="dpr dmshr" id="dmshr"><button class="dpb dsb" id="dmsb" style="grid-column:1/-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg><span data-t="dShare">Share link</span></button></div><p class="dpm" id="dmsm" aria-live="polite"></p><div id="l-dm"></div></section>
 <section class="panel" id="rates" hidden><h2 data-t="tRt">Rates</h2><p class="sub" data-t="rtSub">Used to price the worker days.</p><div class="box" style="overflow-x:auto"><table><thead><tr><th data-t="who">Who</th><th class="r" data-t="amount">Amount</th><th data-t="per">Per</th></tr></thead><tbody id="l-rt"></tbody></table></div></section>
 </div>
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt"><div class="pvh"><button class="pvi" id="pvx" aria-label="Close">✕</button><b id="pvt"></b><button class="pvi pvdl" id="pvd" aria-label="Download PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div><div class="pvp" id="pvp"></div></div>
@@ -618,6 +618,7 @@ const DMG_B=[
 {img:"static/damage/st-02.jpg",n:{en:"Stair tile joint open",ar:"فاصل بلاط الدرج مفتوح"}},
 {img:"static/damage/st-03.jpg",n:{en:"Stairs: missing riser tiles on more than one step",ar:"الدرج: بلاط ناقص في أكثر من درجة"}}]},
 {k:"pump",common:true,name:{en:"Main water pump",ar:"المضخة الرئيسية للمبنى"},note:{en:"Done: the building's main water pump was replaced.",ar:"تم: تبديل المضخة الرئيسية للمبنى."},items:[
+{img:"static/damage/pump-01.jpg",n:{en:"Main water pump (Davey) with its pressure controller",ar:"المضخة الرئيسية للمبنى (Davey) مع منظم الضغط"}},
 {img:"static/receipts/PUMP-1412.jpg",ok:true,n:{en:"Main pump replaced (Al Shamali invoice)",ar:"تم تبديل المضخة الرئيسية (فاتورة الشمالي)"}}]},
 {k:"f1",name:{en:"Flat 1",ar:"شقة ١"},note:{en:"Done: floor replaced in full; mixers and shattaf replaced. Needs: front door lock with handle; AC switches × 5.",ar:"تم: تبديل الأرضية بالكامل، وتبديل الخلاطات والشطاف. يحتاج: قفل الباب الرئيسي مع الهندل، وسويجات مكيف × ٥."},items:[
 {img:"static/damage/f1-01.jpg",n:{en:"Flat 1 door sign",ar:"لوحة شقة ١"}},
@@ -1086,6 +1087,12 @@ const sec=s=>{const notes=s.items.filter(it=>it.n&&it.n[L()]&&!/sign$|^لوحة/
 const C=DMG.filter(s=>s.common&&s.items.length),F=DMG.filter(s=>!s.common&&s.items.length);
 box.innerHTML=(C.length?`<h3 class="dmh">${esc(t("dmCommon"))}</h3>`+C.map(sec).join(""):"")+(F.length?`<h3 class="dmh">${esc(t("dmFlats"))}</h3>`+(!RZ?`<div class="dmnote">${esc(DMG_NOTE[L()])}</div>`:"")+F.map(sec).join(""):"")};
 $("l-dm").addEventListener("click",e=>{const b=e.target.closest("button[data-dm]");if(!b)return;const s=DMG.find(x=>x.k===b.dataset.dm);if(!s)return;openGal(s.items.map(it=>({u:new URL(it.img,location.href).href,pdf:false})),+b.dataset.i,s.name[L()]+(s.items[+b.dataset.i].n?" · "+s.items[+b.dataset.i].n[L()]:""))});
+const dmCap=()=>{const ar=L()==="ar",C=DMG.filter(x=>x.common&&x.items.length),F=DMG.filter(x=>!x.common&&x.items.length),n=DMG.reduce((a,x)=>a+x.items.length,0),ok=DMG.reduce((a,x)=>a+x.items.filter(i=>i.ok).length,0);
+const L1=(ar?"تقرير الأضرار · ":"Damage report · ")+t("title")+"\n"+t("addr");
+const L2=ar?`${C.length} مناطق مشتركة، ${F.length} شقة، ${n} صورة (${ok} تم إصلاحها).`:`${C.length} common areas, ${F.length} flats, ${n} photos (${ok} repaired).`;
+const nd=[...C,...F].filter(x=>x.note&&x.note[L()]).map(x=>"• "+x.name[L()]+": "+x.note[L()]);
+return [L1,"",L2,(!RZ?DMG_NOTE[L()]:""),"",...nd].filter((v,i,a)=>v!==""||a[i-1]!=="").join("\n").trim()};
+$("dmsb").addEventListener("click",async()=>{const u=location.origin+location.pathname+"?p="+PJ+"#damage",cap=dmCap();try{if(navigator.share){await navigator.share({title:t("tDm")+" · "+t("title"),text:cap,url:u});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(cap+"\n"+u);$("dmsm").textContent=t("dCopied")}catch(e){$("dmsm").textContent=u}});
 paintDm();
 const show=p=>{if(!["expenses","maintenance","materials","expected","statement","damage","rates"].includes(p))p="expenses";tabs.forEach(b=>{const on=b.dataset.p===p;b.setAttribute("aria-selected",on);$(b.dataset.p).hidden=!on})};
 tabs.forEach(b=>b.addEventListener("click",()=>{show(b.dataset.p);try{history.replaceState(null,"","#"+b.dataset.p)}catch(e){location.hash=b.dataset.p}}));
