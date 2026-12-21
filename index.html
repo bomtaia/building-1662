@@ -544,8 +544,8 @@ const G_B=[
 ["f25",{en:"Flat 25",ar:"شقة ٢٥"},[["Replace AC switch × 3","تبديل سويج مكيف × ٣"],["Replace shattaf (bidet spray) × 1","تبديل شطاف × ١"]]],
 ["guard",{en:"Guard room",ar:"غرفة الحارس"},[["Replace AC switch × 1","تبديل سويج مكيف × ١"]]],
 ["entr",{en:"Ground floor entrance",ar:"مدخل الطابق الأرضي"},[["Replace AC switch × 1","تبديل سويج مكيف × ١"]]],
-["cor",{en:"Corridor, G and 1st floor",ar:"ممر الطابق G و١"},[["Tile repair","تصليح البلاط"]]],
-["ext",{en:"Exterior",ar:"المنطقة الخارجية"},[["Gypsum repair","تصليح الجبس"],["Cement sheet repair","تصليح سمنت شيت"],["Column cracks in the parking","تصليح شروخ الأعمدة في المواقف"],["Install a \"For rent\" sign","تركيب لوحة (للإيجار)"],["Replace water pumps × 2","تبديل مضخات ماء × ٢"]]]
+["cor",{en:"Corridor, G and 1st floor",ar:"ممر الطابق G و١"},[["Tile repair","تصليح البلاط"],["Paint the whole building inside","صباغة كامل المبنى من الداخل"]]],
+["ext",{en:"Exterior",ar:"المنطقة الخارجية"},[["Gypsum repair","تصليح الجبس"],["Cement sheet repair","تصليح سمنت شيت"],["Column cracks in the parking","تصليح شروخ الأعمدة في المواقف"],["Install a \"For rent\" sign","تركيب لوحة (للإيجار)"],["Replace water pumps × 2","تبديل مضخات ماء × ٢"],["Paint the parking ceiling","صباغة سقف المواقف"],["Repair the broken columns in the parking","تصليح الأعمدة المكسورة في المواقف"]]]
 ];
 
 const MAT_B=[
@@ -586,7 +586,7 @@ const MAT_RZ=[
 ];
 /* ===== Damage report: {k, name, common, items:[{img, n:{en,ar}}]} ===== */
 const DMG_B=[
-{k:"pk",common:true,name:{en:"Parking (ground floor)",ar:"المواقف (الدور الأرضي)"},items:[
+{k:"pk",common:true,name:{en:"Parking (ground floor)",ar:"المواقف (الدور الأرضي)"},note:{en:"Needs: paint the parking ceiling; repair the broken columns.",ar:"يحتاج: صباغة سقف المواقف، وتصليح الأعمدة المكسورة."},items:[
 {img:"static/damage/pk-01.jpg",n:{en:"Ceiling paint peeling across the parking area",ar:"تقشر الصبغ في سقف المواقف بالكامل"}},
 {img:"static/damage/pk-02.jpg",n:{en:"Ceiling paint peeling; a ceiling hatch is open",ar:"تقشر صبغ السقف، وفتحة في السقف مفتوحة"}},
 {img:"static/damage/pk-03.jpg",n:{en:"Column cladding broken open, pipes exposed",ar:"كسوة العمود مكسورة والأنابيب مكشوفة"}},
@@ -600,7 +600,7 @@ const DMG_B=[
 {k:"entr",common:true,name:{en:"Main entrance",ar:"المدخل الرئيسي"},items:[
 {img:"static/damage/entr-01.jpg",n:{en:"Entrance door: lower panel scratched and stained",ar:"باب المدخل: اللوح السفلي مخدوش ومتسخ"}},
 {img:"static/damage/entr-02.jpg",n:{en:"Entrance steps: a tile broken off, edges chipped",ar:"درج المدخل: بلاطة مكسورة ومقلوعة، وحواف مكسّرة"}}]},
-{k:"cor",common:true,name:{en:"Lobby and corridors",ar:"الصالة والممرات"},items:[
+{k:"cor",common:true,name:{en:"Lobby and corridors",ar:"الصالة والممرات"},note:{en:"Needs: paint the whole building inside.",ar:"يحتاج: صباغة كامل المبنى من الداخل."},items:[
 {img:"static/damage/cor-01.jpg",n:{en:"AC dripping; water stains down the wall",ar:"مكيف يقطّر، وآثار ماء نازلة على الجدار"}},
 {img:"static/damage/cor-02.jpg",n:{en:"Lift lobby walls scuffed and dirty",ar:"جدران عند المصعد مخدوشة ومتسخة"}},
 {img:"static/damage/cor-03.jpg",n:{en:"AC unit: front cover broken",ar:"المكيف: الغطاء الأمامي مكسور"}},
@@ -613,7 +613,9 @@ const DMG_B=[
 {img:"static/damage/st-01.jpg",n:{en:"Stairs: riser tiles missing",ar:"الدرج: بلاط القائمة مقلوع"}},
 {img:"static/damage/st-02.jpg",n:{en:"Stair tile joint open",ar:"فاصل بلاط الدرج مفتوح"}},
 {img:"static/damage/st-03.jpg",n:{en:"Stairs: missing riser tiles on more than one step",ar:"الدرج: بلاط ناقص في أكثر من درجة"}}]},
-{k:"f1",name:{en:"Flat 1",ar:"شقة ١"},note:{en:"Done: floor replaced in full; mixers and shattaf replaced.",ar:"تم: تبديل الأرضية بالكامل، وتبديل الخلاطات والشطاف."},items:[
+{k:"pump",common:true,name:{en:"Main water pump",ar:"المضخة الرئيسية للمبنى"},note:{en:"Done: the building's main water pump was replaced.",ar:"تم: تبديل المضخة الرئيسية للمبنى."},items:[
+{img:"static/receipts/PUMP-1412.jpg",ok:true,n:{en:"Main pump replaced (Al Shamali invoice)",ar:"تم تبديل المضخة الرئيسية (فاتورة الشمالي)"}}]},
+{k:"f1",name:{en:"Flat 1",ar:"شقة ١"},note:{en:"Done: floor replaced in full; mixers and shattaf replaced. Needs: front door lock with handle; AC switches × 5.",ar:"تم: تبديل الأرضية بالكامل، وتبديل الخلاطات والشطاف. يحتاج: قفل الباب الرئيسي مع الهندل، وسويجات مكيف × ٥."},items:[
 {img:"static/damage/f1-01.jpg",n:{en:"Flat 1 door sign",ar:"لوحة شقة ١"}},
 {img:"static/damage/f1-02.jpg",n:{en:"Front door: wood broken around the lock, the cylinder is missing",ar:"باب الشقة: الخشب مكسور حول القفل والسلندر مفقود"}},
 {img:"static/damage/f1-03.jpg",n:{en:"Wall paint scraped and damaged under the window; a crack by the window corner",ar:"صبغ الجدار مقشور وتالف تحت النافذة، وشق عند زاوية النافذة"}},
@@ -622,7 +624,7 @@ const DMG_B=[
 {img:"static/damage/f1-06.jpg",n:{en:"Bathroom ceiling above the shower: board and paint peeling from water",ar:"سقف الحمام فوق الدش: اللوح والصبغ متقشر من الماي"}},
 {img:"static/damage/f1-07.jpg",ok:true,n:{en:"Wash basin mixer and shattaf replaced",ar:"تم تبديل خلاط المغسلة والشطاف"}},
 {img:"static/damage/f1-08.jpg",ok:true,n:{en:"Shattaf replaced",ar:"تم تبديل الشطاف"}}]},
-{k:"f2",name:{en:"Flat 2",ar:"شقة ٢"},note:{en:"Done: floor relaid (same tiles as before); new shower mixer.",ar:"تم: إعادة تركيب الأرضية (نفس البلاط القديم)، وخلاط الدش جديد."},items:[
+{k:"f2",name:{en:"Flat 2",ar:"شقة ٢"},note:{en:"Done: floor relaid (same tiles as before); new shower mixer. Needs: front door lock and handle, plus a lock for a second door; cracked cistern tank; AC switches × 5.",ar:"تم: إعادة تركيب الأرضية (نفس البلاط القديم)، وخلاط الدش جديد. يحتاج: قفل وهندل الباب الرئيسي وقفل باب ثاني، وخزان السيفون مشلوخ، وسويجات مكيف × ٥."},items:[
 {img:"static/damage/f2-01.jpg",n:{en:"Flat 2 door sign",ar:"لوحة شقة ٢"}},
 {img:"static/damage/f2-02.jpg",n:{en:"Front door: wood broken around the lock, the cylinder is missing",ar:"باب الشقة: الخشب مكسور حول القفل والسلندر مفقود"}},
 {img:"static/damage/f2-03.jpg",ok:true,n:{en:"Floor tiles relaid (same tiles as before)",ar:"تم إعادة تركيب البلاط (نفس البلاط القديم)"}},
@@ -633,20 +635,20 @@ const DMG_B=[
 {img:"static/damage/f2-08.jpg",ok:true,n:{en:"New shower mixer",ar:"خلاط الدش جديد"}},
 {img:"static/damage/f2-09.jpg",n:{en:"Second bathroom",ar:"الحمام الثاني"}},
 {img:"static/damage/f2-10.jpg",n:{en:"Front door from inside: laminate peeling; a socket is missing its cover",ar:"باب الشقة من داخل: القشرة متقشرة، وفيه فيش بدون غطاء"}}]},
-{k:"f11",name:{en:"Flat 11",ar:"شقة ١١"},note:{en:"Done: floor repaired; bathroom floor broken out, waterproofing and pipes redone.",ar:"تم: تصليح الأرضية، وتكسير أرضية الحمام وإعادة العزل والتمديدات."},items:[
+{k:"f11",name:{en:"Flat 11",ar:"شقة ١١"},note:{en:"Done: floor repaired; bathroom floor broken out, waterproofing and pipes redone. Needs: front door lock; AC switch × 1.",ar:"تم: تصليح الأرضية، وتكسير أرضية الحمام وإعادة العزل والتمديدات. يحتاج: قفل الباب الرئيسي، وسويج مكيف × ١."},items:[
 {img:"static/damage/f11-01.jpg",n:{en:"Flat 11 door sign",ar:"لوحة شقة ١١"}},
 {img:"static/damage/f11-02.jpg",ok:true,n:{en:"Floor repaired; work materials still in the room",ar:"تم تصليح الأرضية، ومواد الشغل للحين في الغرفة"}},
 {img:"static/damage/f11-03.jpg",ok:true,n:{en:"Bathroom floor broken out; waterproofing and pipes redone (before re-tiling)",ar:"أرضية الحمام انكسرت وتم إعادة العزل والتمديدات (قبل التبليط)"}}]},
-{k:"f12",name:{en:"Flat 12",ar:"شقة ١٢"},note:{en:"Done: floor repaired.",ar:"تم: تصليح الأرضية."},items:[
+{k:"f12",name:{en:"Flat 12",ar:"شقة ١٢"},note:{en:"Done: floor repaired. Needs: front door lock and handle; AC switches × 4.",ar:"تم: تصليح الأرضية. يحتاج: قفل وهندل الباب الرئيسي، وسويجات مكيف × ٤."},items:[
 {img:"static/damage/f12-01.jpg",n:{en:"Flat 12 door sign",ar:"لوحة شقة ١٢"}},
 {img:"static/damage/f12-02.jpg",ok:true,n:{en:"Floor repaired",ar:"تم تصليح الأرضية"}}]},
-{k:"f13",name:{en:"Flat 13",ar:"شقة ١٣"},note:{en:"In progress: floor being replaced.",ar:"جاري: تبديل الأرضية."},items:[
+{k:"f13",name:{en:"Flat 13",ar:"شقة ١٣"},note:{en:"In progress: floor being replaced. Needs: front door lock; AC switch × 1.",ar:"جاري: تبديل الأرضية. يحتاج: قفل الباب الرئيسي، وسويج مكيف × ١."},items:[
 {img:"static/damage/f13-01.jpg",n:{en:"Flat 13 door sign",ar:"لوحة شقة ١٣"}},
 {img:"static/damage/f13-02.jpg",n:{en:"Floor being replaced: tiling work in progress",ar:"جاري تبديل الأرضية، والشغل شغال"}},
 {img:"static/damage/f13-03.jpg",n:{en:"Shower: old mixer; rusty toilet-roll holder; debris on the floor",ar:"الدش: الخلاط قديم، وحامل المناديل صدي، وفيه أنقاض على الأرضية"}},
 {img:"static/damage/f13-04.jpg",n:{en:"AC leaking: water stains down the wall, paint peeling at the ceiling line",ar:"المكيف يسرّب: آثار ماي على الجدار، والصبغ متقشر عند خط السقف"}},
 {img:"static/damage/f13-05.jpg",n:{en:"Laminate floor: boards lifted with open gaps",ar:"الأرضية الخشب: الألواح مرفوعة وفيها فراغات"}}]},
-{k:"f14",name:{en:"Flat 14",ar:"شقة ١٤"},note:{en:"Needs: mixers replaced (bathrooms and kitchen); wall leak repaired; a full door lock set.",ar:"يحتاج: تبديل الخلاطات (الحمامات والمطبخ)، وتصليح التسريب على الجدار، وطقم باب كامل."},items:[
+{k:"f14",name:{en:"Flat 14",ar:"شقة ١٤"},note:{en:"Needs: mixers replaced (bathrooms and kitchen); wall leak repaired; front door full set; AC switch × 1.",ar:"يحتاج: تبديل الخلاطات (الحمامات والمطبخ)، وتصليح التسريب على الجدار، وطقم الباب الرئيسي كامل، وسويج مكيف × ١."},items:[
 {img:"static/damage/f14-01.jpg",n:{en:"Flat 14 door sign",ar:"لوحة شقة ١٤"}},
 {img:"static/damage/f14-02.jpg",n:{en:"Shower mixer worn and rusty; needs replacing",ar:"خلاط الدش قديم وصدي، يحتاج تبديل"}},
 {img:"static/damage/f14-03.jpg",n:{en:"Wash basin mixer worn; needs replacing",ar:"خلاط المغسلة قديم، يحتاج تبديل"}},
@@ -656,10 +658,10 @@ const DMG_B=[
 {img:"static/damage/f14-07.jpg",n:{en:"Wall leak: damp patch and peeling paint down the corner",ar:"تسريب على الجدار: رطوبة وصبغ متقشر نازل على الزاوية"}},
 {img:"static/damage/f14-08.jpg",n:{en:"Kitchen sink mixer leaking: water sprays from a hole in the spout; needs replacing",ar:"خلاط المطبخ يسرّب: الماي يرش من فتحة في الصنبور، يحتاج تبديل"}},
 {img:"static/damage/f14-09.jpg",n:{en:"Door: the whole lock and handle set is missing; needs a full set",ar:"الباب: طقم القفل والمقبض كامل مفقود، يحتاج طقم كامل"}}]},
-{k:"f15",name:{en:"Flat 15",ar:"شقة ١٥"},note:{en:"Needs: mixers replaced; front door lock.",ar:"يحتاج: تبديل الخلاطات، وقفل باب الشقة."},items:[
+{k:"f15",name:{en:"Flat 15",ar:"شقة ١٥"},note:{en:"Needs: mixers replaced; front door lock and handle; AC switches × 3.",ar:"يحتاج: تبديل الخلاطات، وقفل وهندل الباب الرئيسي، وسويجات مكيف × ٣."},items:[
 {img:"static/damage/f15-01.jpg",n:{en:"Flat 15 door sign",ar:"لوحة شقة ١٥"}},
 {img:"static/damage/f15-02.jpg",n:{en:"Front door: wood broken around the lock, the cylinder is missing",ar:"باب الشقة: الخشب مكسور حول القفل والسلندر مفقود"}}]},
-{k:"f21",name:{en:"Flat 21",ar:"شقة ٢١"},note:{en:"Done: floor re-laid; bathroom floor broken up and waterproofed again. Needs: 2 air conditioners (stolen); fix the rainwater leak from the room window; mixers; socket; wall cracks.",ar:"تم: إعادة تركيب الأرضية، وتكسير أرضية الحمام وإعادة العزل. يحتاج: مكيفين (مسروقة)، معالجة تسريب مياه الأمطار من نافذة الغرفة، الخلاطات، الفيش، وشقوق الجدران."},items:[
+{k:"f21",name:{en:"Flat 21",ar:"شقة ٢١"},note:{en:"Done: floor re-laid; bathroom floor broken up and waterproofed again. Needs: stolen air conditioners; fix the rainwater leak from the room window; mixers; socket; wall cracks; front door lock; AC switches × 5.",ar:"تم: إعادة تركيب الأرضية، وتكسير أرضية الحمام وإعادة العزل. يحتاج: المكيفات المسروقة، ومعالجة تسريب مياه الأمطار من نافذة الغرفة، والخلاطات، والفيش، وشقوق الجدران، وقفل الباب الرئيسي، وسويجات مكيف × ٥."},items:[
 {img:"static/damage/f21-01.jpg",n:{en:"Flat 21 door sign",ar:"لوحة شقة ٢١"}},
 {img:"static/damage/f21-02.jpg",ok:true,n:{en:"Floor tiles re-laid",ar:"تمت إعادة تركيب الأرضية"}},
 {img:"static/damage/f21-03.jpg",n:{en:"Room 1: air conditioner stolen, wires left hanging",ar:"الغرفة ١: المكيف مسروق والأسلاك مكشوفة"}},
@@ -671,25 +673,26 @@ const DMG_B=[
 {img:"static/damage/f21-09.jpg",ok:true,n:{en:"Bathroom floor broken up, waterproofed again and pipes redone",ar:"تكسير أرضية الحمام وإعادة العزل والتمديدات"}},
 {img:"static/damage/f21-10.jpg",n:{en:"Second bathroom: shower mixer worn",ar:"الحمام الثاني: خلاط الشاور متآكل"}},
 {img:"static/damage/f21-11.jpg",n:{en:"Socket broken and wall cracked",ar:"فيش مكسور وشق في الجدار"}}]},
-{k:"f22",name:{en:"Flat 22",ar:"شقة ٢٢"},note:{en:"Done: both bathroom floors broken up and waterproofed again.",ar:"تم: تكسير أرضية الحمامين وإعادة العزل."},items:[
+{k:"f22",name:{en:"Flat 22",ar:"شقة ٢٢"},note:{en:"Done: both bathroom floors broken up and waterproofed again. Needs: front door lock; AC switches × 5.",ar:"تم: تكسير أرضية الحمامين وإعادة العزل. يحتاج: قفل الباب الرئيسي، وسويجات مكيف × ٥."},items:[
 {img:"static/damage/f22-01.jpg",n:{en:"Flat 22 door sign",ar:"لوحة شقة ٢٢"}},
 {img:"static/damage/f22-02.jpg",ok:true,n:{en:"Bathroom 1: floor broken up and waterproofed again",ar:"الحمام ١: تكسير الأرضية وإعادة العزل"}},
 {img:"static/damage/f22-03.jpg",ok:true,n:{en:"Bathroom 2: floor broken up, new drain pipes before waterproofing",ar:"الحمام ٢: تكسير الأرضية وتمديدات جديدة قبل العزل"}}]},
-{k:"f23",name:{en:"Flat 23",ar:"شقة ٢٣"},note:{en:"Needs: front door repair and lock; toilet replaced; basin mixer.",ar:"يحتاج: تصليح الباب الرئيسي والقفل، تبديل المرحاض، وخلاط المغسلة."},items:[
+{k:"f23",name:{en:"Flat 23",ar:"شقة ٢٣"},note:{en:"Needs: front door repair and a full set; toilet replaced; basin mixer; AC switches × 5.",ar:"يحتاج: تصليح الباب الرئيسي وطقم كامل، وتبديل المرحاض، وخلاط المغسلة، وسويجات مكيف × ٥."},items:[
 {img:"static/damage/f23-01.jpg",n:{en:"Flat 23 door sign",ar:"لوحة شقة ٢٣"}},
 {img:"static/damage/f23-02.jpg",n:{en:"Front door: broken around the lock and handle",ar:"الباب الرئيسي: مكسور حول القفل والمقبض"}},
 {img:"static/damage/f23-03.jpg",n:{en:"Toilet cracked and chipped at the base",ar:"المرحاض مشقوق ومكسور من تحت"}},
 {img:"static/damage/f23-04.jpg",n:{en:"Basin mixer worn",ar:"خلاط المغسلة متآكل"}}]},
-{k:"f24",name:{en:"Flat 24",ar:"شقة ٢٤"},note:{en:"Needs: shower and basin mixers in both bathrooms.",ar:"يحتاج: خلاطات الشاور والمغسلة في الحمامين."},items:[
+{k:"f24",name:{en:"Flat 24",ar:"شقة ٢٤"},note:{en:"Needs: shower and basin mixers in both bathrooms; front door lock.",ar:"يحتاج: خلاطات الشاور والمغسلة في الحمامين، وقفل الباب الرئيسي."},items:[
 {img:"static/damage/f24-01.jpg",n:{en:"Flat 24 door sign",ar:"لوحة شقة ٢٤"}},
 {img:"static/damage/f24-02.jpg",n:{en:"Bathroom 1: shower mixer worn",ar:"الحمام ١: خلاط الشاور متآكل"}},
 {img:"static/damage/f24-03.jpg",n:{en:"Bathroom 1: basin mixer worn",ar:"الحمام ١: خلاط المغسلة متآكل"}},
 {img:"static/damage/f24-04.jpg",n:{en:"Bathroom 2: basin mixer worn, pop-up knob loose",ar:"الحمام ٢: خلاط المغسلة متآكل ومقبض السدادة مفكوك"}},
 {img:"static/damage/f24-05.jpg",n:{en:"Bathroom 2: shower mixer worn",ar:"الحمام ٢: خلاط الشاور متآكل"}}]},
-{k:"f25",name:{en:"Flat 25",ar:"شقة ٢٥"},note:{en:"Done: bathroom floor replaced because of a leak.",ar:"تم: تبديل أرضية الحمام بسبب تسريب."},items:[
+{k:"f25",name:{en:"Flat 25",ar:"شقة ٢٥"},note:{en:"Done: bathroom floor replaced because of a leak. Needs: front door lock; AC switches × 3.",ar:"تم: تبديل أرضية الحمام بسبب تسريب. يحتاج: قفل الباب الرئيسي، وسويجات مكيف × ٣."},items:[
 {img:"static/damage/f25-01.jpg",n:{en:"Flat 25 door sign",ar:"لوحة شقة ٢٥"}},
 {img:"static/damage/f25-02.jpg",ok:true,n:{en:"Bathroom floor broken up because of a leak, waterproofed and pipes redone",ar:"تكسير أرضية الحمام بسبب تسريب، مع العزل والتمديدات من جديد"}}]}
 ];
+const DMG_NOTE={en:"Across the flats: about 40 AC switches are broken, and every flat's front door needs a new lock, handle or full set.",ar:"على مستوى الشقق: حوالي ٤٠ سويج مكيف خراب، وكل الشقق تحتاج تبديل للباب الرئيسي (القفل أو الهندل أو الطقم كامل)."};
 const DMG_RZ=[
 ];
 const DMG=RZ?DMG_RZ:DMG_B;
@@ -1077,7 +1080,7 @@ const paintDm=()=>{const box=$("l-dm");if(!box)return;const n=DMG.reduce((a,s)=>
 if(!n){box.innerHTML=`<div class="box em">${esc(t("dmNone"))}</div>`;return}
 const sec=s=>{const notes=s.items.filter(it=>it.n&&it.n[L()]&&!/sign$|^لوحة/.test(it.n[L()])).map(it=>(it.ok?"✓ ":"")+it.n[L()]);return `<div class="dms"><h3>${esc(s.name[L()])}<span class="num">${s.items.length} ${esc(t("dmPh"))}</span></h3><div class="dmg">${s.items.map((it,i)=>`<button data-dm="${esc(s.k)}" data-i="${i}" aria-label="${esc(s.name[L()])} ${i+1}"><img src="${esc(it.img)}" loading="lazy" alt="">${it.ok?`<span class="dmok">✓ ${esc(t("dmOk"))}</span>`:""}</button>`).join("")}</div>${s.note?`<p class="dmnote">${esc(s.note[L()])}</p>`:""}${notes.length?`<ul class="dmn">${[...new Set(notes)].map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`};
 const C=DMG.filter(s=>s.common&&s.items.length),F=DMG.filter(s=>!s.common&&s.items.length);
-box.innerHTML=(C.length?`<h3 class="dmh">${esc(t("dmCommon"))}</h3>`+C.map(sec).join(""):"")+(F.length?`<h3 class="dmh">${esc(t("dmFlats"))}</h3>`+F.map(sec).join(""):"")};
+box.innerHTML=(C.length?`<h3 class="dmh">${esc(t("dmCommon"))}</h3>`+C.map(sec).join(""):"")+(F.length?`<h3 class="dmh">${esc(t("dmFlats"))}</h3>`+(!RZ?`<div class="dmnote">${esc(DMG_NOTE[L()])}</div>`:"")+F.map(sec).join(""):"")};
 $("l-dm").addEventListener("click",e=>{const b=e.target.closest("button[data-dm]");if(!b)return;const s=DMG.find(x=>x.k===b.dataset.dm);if(!s)return;openGal(s.items.map(it=>({u:new URL(it.img,location.href).href,pdf:false})),+b.dataset.i,s.name[L()]+(s.items[+b.dataset.i].n?" · "+s.items[+b.dataset.i].n[L()]:""))});
 paintDm();
 const show=p=>{if(!["expenses","maintenance","materials","expected","statement","damage","rates"].includes(p))p="expenses";tabs.forEach(b=>{const on=b.dataset.p===p;b.setAttribute("aria-selected",on);$(b.dataset.p).hidden=!on})};
