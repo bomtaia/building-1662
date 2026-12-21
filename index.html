@@ -908,7 +908,12 @@ const closePv=()=>{$("pv").hidden=true;$("pvp").innerHTML="";pvB=null};
 $("pvx").addEventListener("click",closePv);
 $("pvd").addEventListener("click",async()=>{if(!pvB)return;const fl=new File([pvB],pvN,{type:"application/pdf"});try{if(/iPhone|iPad|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[fl]})){await navigator.share({files:[fl],title:pvN});return}}catch(e){if(e&&e.name==="AbortError")return}dlNow(pvB,pvN)});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pv").hidden){e.stopPropagation();closePv()}},true);
-$("dsb").addEventListener("click",async()=>{const u=location.origin+location.pathname+"?p="+PJ+"&due=1";try{if(navigator.share){await navigator.share({title:t("dTitle")+" · "+t("title"),url:u});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(u);$("dpm").textContent=t("dCopied")}catch(e){$("dpm").textContent=u}});
+const dueCap=()=>{const ar=L()==="ar",cur=t("cur"),tE=EXP.reduce((a,x)=>a+x.a,0),due=Math.max(Math.round((tE-paidAll())*1000)/1000,0);
+const un=EXP.filter(x=>!x.direct&&x.a-(x.paid||0)>0.0005),rem=x=>x.a-(x.paid||0);const ds=un.map(x=>x.d).filter(Boolean).sort();
+const by=["Labor","Items","Services"].map(ty=>{const L2=un.filter(x=>x.t===ty);return L2.length?"• "+t(ty)+": "+f(L2.reduce((a,x)=>a+rem(x),0))+" "+cur+" ("+L2.length+")":""}).filter(Boolean);
+const rng=ds.length?(ds[0]===ds[ds.length-1]?fd(ds[0]):fd(ds[0])+" – "+fd(ds[ds.length-1])):"";
+return [t("dTitle")+" · "+t("title"),t("dueM")+": "+f(due)+" "+cur,...(un.length?[(ar?"المصاريف غير المدفوعة: ":"Unpaid expenses: ")+un.length+(rng?(ar?"، من ":", ")+rng:""),...by]:[t("dueNone")]),"",ar?"التفاصيل وصور الأرصدة في الرابط:":"Details and receipt photos at the link:"].join("\n")};
+$("dsb").addEventListener("click",async()=>{const u=location.origin+location.pathname+"?p="+PJ+"&due=1",cap=dueCap();try{if(navigator.share){await navigator.share({title:t("dTitle")+" · "+t("title"),text:cap,url:u});return}}catch(e){if(e&&e.name==="AbortError")return}try{await navigator.clipboard.writeText(cap+"\n"+u);$("dpm").textContent=t("dCopied")}catch(e){$("dpm").textContent=u}});
 try{if(new URLSearchParams(location.search).has("due"))setTimeout(()=>{try{openDue()}catch(e){}},400)}catch(e){}
 $("duetile").addEventListener("click",openDue);
 $("duetile").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openDue()}});
