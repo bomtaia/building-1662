@@ -27,6 +27,25 @@ body{background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans","IB
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--pur);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.side,.main{display:contents}
+@media(min-width:1024px){
+.app{max-width:1340px;display:grid;grid-template-columns:350px minmax(0,1fr);column-gap:32px;padding:28px 32px 64px}
+.side{display:block;position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow-y:auto;scrollbar-width:thin;padding-bottom:12px}
+.main{display:block;min-width:0}
+.main .tabs{margin-top:0;padding-top:14px}
+#l-mt,#l-mat{columns:2;column-gap:12px}
+#l-mt>*,#l-mat>*{break-inside:avoid;margin:0 0 12px}
+#l-exp,#l-pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;align-items:start}
+#l-exp>*,#l-pay>*{margin:0}
+#l-exp>:not(.row),#l-pay>:not(.row):not(.pay){grid-column:1/-1}
+.dmg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+#l-dm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+#l-dm>.dms{margin:0}#l-dm>:not(.dms){grid-column:1/-1}
+.dmshr{max-width:560px}
+.sh{align-items:center;padding:24px}
+.shc{width:min(100%,720px);border-radius:26px;max-height:88vh}
+.pvp{padding:16px 24px 32px}
+}
 </style>
 </head>
 <body>
@@ -52,7 +71,7 @@ button{font:inherit;color:inherit}
 .lc .no{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
 .lc .msg{font-size:13.5px;color:var(--ink)}
 </style>
-<header class="top">
+<aside class="side"><header class="top">
 <div class="ttl"><h1 data-t="title">Building 1662</h1><p data-t="addr">Road 967, East Riffa</p></div>
 <div class="ctl">
 <button class="ic" id="acct" aria-label="Sign in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
@@ -295,7 +314,7 @@ button.act:active,.pdb:active{transform:scale(.99)}
 </style>
 <button class="stb" id="stbtn"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h10l4 4v14H5zM8 9h8M8 13h8M8 17h5"/></svg></span><span class="st1"><b data-t="tSt">Statement</b><small data-t="stBtnSub">Every expense and payment, with receipts</small></span><span class="sv"><small id="stbl"></small><span class="num" id="stbv"></span></span></button>
 <div class="dl" id="dl" hidden><div class="acts"><div class="act pdc"><button class="pdb" id="dlb"><span class="ai xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z"/><path d="M8.5 10.5l5 6M13.5 10.5l-5 6"/></svg></span><b data-t="xlT">Excel report</b><small data-t="xlS">For the accountant, every sheet</small></button><button class="dch" data-mode="xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="dchT">Other dates</span></button></div><div class="act pdc"><button class="pdb" id="pdb"><span class="ai pd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg></span><b data-t="pdfT">Daily report</b><small data-t="pdfS">PDF for the building owner</small></button><button class="dch" data-mode="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="dchT">Other date</span></button></div></div><span class="dlm" id="dlm"></span></div>
-<nav class="tabs" role="tablist" id="tabs">
+</aside><main class="main"><nav class="tabs" role="tablist" id="tabs">
 <button role="tab" data-p="expenses" aria-selected="true"><span data-t="tExp">Expenses</span><span class="c num" id="c-exp"></span></button>
 <button role="tab" data-p="maintenance" aria-selected="false"><span data-t="tMt">Needs maintenance</span><span class="c num" id="c-mt"></span></button>
 <button role="tab" data-p="materials" aria-selected="false"><span data-t="tMat">Parts</span><span class="c num" id="c-mat"></span></button>
@@ -437,7 +456,7 @@ select.fq{font-weight:500;font-size:16px;font-family:inherit;color:var(--pur);ba
 </style>
 <section class="panel" id="statement" hidden><h2 data-t="tSt">Statement</h2><p class="sub" data-t="stSub">Every expense and every payment in date order. Payments settle the oldest expenses first; the balance is what is still owed.</p><div class="bal" id="st-bal"></div><div class="box" style="overflow-x:auto"><table class="st"><thead><tr><th data-t="x_date">Date</th><th data-t="x_desc">Description</th><th class="r" data-t="stExp">Expense</th><th class="r" data-t="stPay">Paid</th><th class="r" data-t="stBal">Balance</th></tr></thead><tbody id="l-st"></tbody><tfoot id="f-st"></tfoot></table></div></section>
 <section class="panel" id="damage" hidden><h2 data-t="tDm">Damage report</h2><p class="sub" data-t="dmSub">Photos of the damage found, common areas first, then each flat.</p><label class="dmtg"><input type="checkbox" id="dmrt" checked><span data-t="dmShowOk">Show “Repaired” marks</span></label><div class="dpr dmshr" id="dmshr"><button class="dpb" id="dmpb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="dPdf">Download PDF</span></button><button class="dpb dsb" id="dmsb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg><span data-t="dShare">Share link</span></button></div><p class="dpm" id="dmsm" aria-live="polite"></p><div id="l-dm"></div></section>
-<section class="panel" id="rates" hidden><h2 data-t="tRt">Rates</h2><p class="sub" data-t="rtSub">Used to price the worker days.</p><div class="box" style="overflow-x:auto"><table><thead><tr><th data-t="who">Who</th><th class="r" data-t="amount">Amount</th><th data-t="per">Per</th></tr></thead><tbody id="l-rt"></tbody></table></div></section>
+<section class="panel" id="rates" hidden><h2 data-t="tRt">Rates</h2><p class="sub" data-t="rtSub">Used to price the worker days.</p><div class="box" style="overflow-x:auto"><table><thead><tr><th data-t="who">Who</th><th class="r" data-t="amount">Amount</th><th data-t="per">Per</th></tr></thead><tbody id="l-rt"></tbody></table></div></section></main>
 </div>
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt"><div class="pvh"><button class="pvi" id="pvx" aria-label="Close">✕</button><b id="pvt"></b><button class="pvi pvdl" id="pvd" aria-label="Download PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div><div class="pvo" id="pvo" hidden><label for="pvs" data-t="pvSize">Photo size</label><select id="pvs"></select></div><div class="pvp" id="pvp"></div></div>
 <div class="sh" id="dsh" hidden role="dialog" aria-modal="true" aria-labelledby="dsht"><div class="shc"><div class="shh"><div><small id="dshk">To pay Mofijul</small><h3 id="dsht" class="num"></h3></div><button id="dshx" aria-label="Close">✕</button></div><div class="dpr"><button class="dpb" id="dpb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="dPdf">Download PDF</span></button><button class="dpb dsb" id="dsb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg><span data-t="dShare">Share link</span></button></div><p class="dpm" id="dpm" aria-live="polite"></p><p class="shs" id="dshs"></p><div id="dshl"></div><div class="shf" id="dshf"></div><div id="dshh"></div></div></div>
