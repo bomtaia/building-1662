@@ -380,6 +380,30 @@ button.act:active,.pdb:active{transform:scale(.99)}
 .miss{font-size:12.5px;font-weight:600;color:var(--red)}
 .ok{font-size:12.5px;font-weight:600;color:var(--grn)}
 .rmsg{font-size:12.5px;color:var(--mute);width:100%}
+.er{cursor:pointer}.er:active{transform:scale(.99)}
+.ed{position:fixed;inset:0;z-index:36;background:var(--bg);display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top,0px)) 0 max(8px,env(safe-area-inset-bottom,0px))}
+.ed[hidden]{display:none}
+.edh{display:flex;align-items:center;gap:10px;padding:0 14px 8px}.edh .gc{flex:1;color:var(--mut);font-weight:600}
+.edh button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.ed .gw{flex:1;min-height:0;position:relative}
+.eds{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;direction:ltr;overscroll-behavior-x:contain}
+.eds::-webkit-scrollbar{display:none}
+.eds>section{flex:0 0 100%;min-width:0;height:100%;scroll-snap-align:center;overflow-y:auto;padding:4px 16px 28px;direction:inherit}
+.edc{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px 20px 22px}
+.edc .eh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.edc h2{margin:0;font-size:23px;line-height:1.25;flex:1;min-width:0}
+.edc .ea{font-size:26px;font-weight:700;white-space:nowrap;flex:none}
+.edc .meta{font-size:15px;margin:12px 0 4px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.edc .en{font-size:17.5px;line-height:1.6;margin:12px 0 0;color:var(--ink)}
+.edc .edir{font-size:15px;margin:10px 0 0;color:var(--mut)}
+.edc .eim{display:grid;gap:12px;margin-top:16px}
+.edc .eim button{padding:0;border:0;background:#0001;border-radius:16px;overflow:hidden;cursor:zoom-in;display:block;width:100%}
+.edc .eim img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#fff}
+.edc .eim .pdfb{padding:18px;font-weight:700;color:var(--ink)}
+.edc .enr{margin-top:16px;color:var(--mut);font-size:15px}
+.ed .gnav[hidden]{display:none}
+@media(min-width:700px){.ed .gnav{display:grid}#edp{left:14px}#edn{right:14px}}
+@media(max-width:699px){.ed .gnav{display:none}}
 .lb{position:fixed;inset:0;z-index:40;background:#0e0e12;display:flex;flex-direction:column;padding:max(12px,env(safe-area-inset-top,0px)) 0 max(12px,env(safe-area-inset-bottom,0px))}
 .lb[hidden]{display:none}
 .lbh{display:flex;align-items:center;gap:10px;padding:0 14px 10px;color:#fff}
@@ -468,6 +492,7 @@ select.fq{font-weight:500;font-size:16px;font-family:inherit;color:var(--pur);ba
 <div class="sh" id="dsh" hidden role="dialog" aria-modal="true" aria-labelledby="dsht"><div class="shc"><div class="shh"><div><small id="dshk">To pay Mofijul</small><h3 id="dsht" class="num"></h3></div><button id="dshx" aria-label="Close">✕</button></div><div class="dpr"><button class="dpb" id="dpb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="dPdf">Download PDF</span></button><button class="dpb dsb" id="dsb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg><span data-t="dShare">Share link</span></button></div><p class="dpm" id="dpm" aria-live="polite"></p><p class="shs" id="dshs"></p><div id="dshl"></div><div class="shf" id="dshf"></div><div id="dshh"></div></div></div>
 <div class="login" id="login" hidden role="dialog" aria-modal="true"><form class="lc" id="lform"><h3 id="lt"></h3><p id="lp"></p><input type="email" id="lemail" autocomplete="email" placeholder="you@example.com" required><div class="row2"><button type="submit" class="go" id="lgo"></button><button type="button" class="no" id="lno"></button></div><div class="msg" id="lmsg"></div></form></div>
 <div class="dm" id="dm" hidden role="dialog" aria-modal="true" aria-labelledby="dmt"><div class="dmc"><h3 id="dmt"></h3><p data-t="dmP">Choose the dates the report should cover.</p><div class="dmq" id="dmq"><button data-q="today" data-t="qToday">Today</button><button data-q="7" data-t="q7">Last 7 days</button><button data-q="month" data-t="qMonth">This month</button><button data-q="all" data-t="qAll">Everything</button></div><div class="dmr"><label><span data-t="rgFrom">From</span><input type="date" id="rfrom"></label><label><span data-t="rgTo">To</span><input type="date" id="rto"></label></div><p class="dme" id="dme"></p><div class="dmb"><button class="go" id="dmgo" data-t="dmGo">Create report</button><button class="no" id="dmno" data-t="li_cancel">Close</button></div></div></div>
+<div class="ed" id="ed" hidden role="dialog" aria-modal="true"><div class="edh"><div class="gc" id="edc" dir="ltr" style="text-align:start"></div><button id="edx" aria-label="Close">✕</button></div><div class="gw"><div class="eds" id="eds"></div><button class="gnav" id="edp" aria-label="Previous">‹</button><button class="gnav" id="edn" aria-label="Next">›</button></div></div>
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true"><div class="lbh"><div class="gt" id="gtitle"></div><div class="gc" id="gcount"></div><button id="lbx" aria-label="Close">✕</button></div><div class="gw"><div class="gs" id="gs"></div><button class="gnav" id="gprev" aria-label="Previous">‹</button><button class="gnav" id="gnext" aria-label="Next">›</button></div><div class="gth" id="gth"></div></div>
 
 <script>
@@ -719,7 +744,7 @@ const DMG_B=[
 {img:"static/damage/f22-01.jpg",n:{en:"Flat 22 door sign",ar:"لوحة شقة ٢٢"}},
 {img:"static/damage/f22-02.jpg",ok:true,n:{en:"Bathroom 1: floor broken up and waterproofed again",ar:"الحمام ١: تكسير الأرضية وإعادة العزل"}},
 {img:"static/damage/f22-03.jpg",ok:true,n:{en:"Bathroom 2: floor broken up, new drain pipes before waterproofing",ar:"الحمام ٢: تكسير الأرضية وتمديدات جديدة قبل العزل"}}]},
-{k:"f23",name:{en:"Flat 23",ar:"شقة ٢٣"},note:{en:"Needs: front door repair and a full set; toilet replaced; basin mixer; AC switches × 5.",ar:"يحتاج: تصليح الباب الرئيسي وطقم كامل، وتبديل المرحاض، وخلاط المغسلة، وسويجات مكيف × ٥."},items:[
+{k:"f23",name:{en:"Flat 23",ar:"شقة ٢٣"},note:{en:"Done: toilet replaced (used WC). Needs: front door repair and a full set; basin mixer; AC switches × 5.",ar:"تم: تبديل المرحاض (مرحاض مستعمل). يحتاج: تصليح الباب الرئيسي وطقم كامل، وخلاط المغسلة، وسويجات مكيف × ٥."},items:[
 {img:"static/damage/f23-01.jpg",n:{en:"Flat 23 door sign",ar:"لوحة شقة ٢٣"}},
 {img:"static/damage/f23-02.jpg",n:{en:"Front door: broken around the lock and handle",ar:"الباب الرئيسي: مكسور حول القفل والمقبض"}},
 {img:"static/damage/f23-03.jpg",n:{en:"Toilet cracked and chipped at the base",ar:"المرحاض مشقوق ومكسور من تحت"}},
@@ -808,7 +833,7 @@ $("pw").textContent=f(sum(EXP,x=>x.t==="Labor"&&x.s==="Paid"));
 $("it").textContent=f(sum(EXP,x=>x.t==="Items"));
 $("sv").textContent=f(sum(EXP,x=>x.t==="Services"));
 const sorted=[...EXP].sort((a,b)=>(b.d||"").localeCompare(a.d||""));
-$("l-exp").innerHTML=sorted.map(x=>`<div class="row"><h3>${esc(x.desc[L()])}</h3><span class="num amt">${f(x.a)}</span><div class="meta"><span class="pill t-${esc(x.t)}">${esc(t(x.t))}</span><span class="s-${esc(x.s)}">${esc(t(x.s))}</span><span>${esc(fd(x.d))}</span><span class="num">${esc(x.r)}</span></div>${x.n?`<p class="note">${esc(x.n[L()])}</p>`:""}<div class="rc" data-k="e-${esc(x.r)}"></div></div>`).join("");
+EXS=sorted;$("l-exp").innerHTML=sorted.map((x,xi)=>`<div class="row er" data-ei="${xi}" tabindex="0" role="button"><h3>${esc(x.desc[L()])}</h3><span class="num amt">${f(x.a)}</span><div class="meta"><span class="pill t-${esc(x.t)}">${esc(t(x.t))}</span><span class="s-${esc(x.s)}">${esc(t(x.s))}</span><span>${esc(fd(x.d))}</span><span class="num">${esc(x.r)}</span></div>${x.n?`<p class="note">${esc(x.n[L()])}</p>`:""}<div class="rc" data-k="e-${esc(x.r)}"></div></div>`).join("");
 $("f-exp").textContent=f(EXP.reduce((s,x)=>s+x.a,0))+" "+t("cur");
 {const rows=ledger().reverse();$("l-st").innerHTML=rows.map(r=>{const n=arecs(r.key).length;return `<tr class="${r.pay?"pay":""}" data-gk="${esc(r.key)}" tabindex="0"><td class="num dt">${esc(r.d||"—")}</td><td class="d">${esc(r.desc)}${n?`<span class="ri">${n>1?n+" ":""}📎</span>`:""}</td><td class="r num ex" data-l="${esc(t("stExp"))}">${r.exp?f(r.exp):""}</td><td class="r num py" data-l="${esc(t("stPay"))}">${r.pay?f(r.pay):""}</td><td data-l="${esc(t("stBal"))}" class="r num bl ${r.bal>0.0005?"pos":r.bal<-0.0005?"neg":""}">${f(Math.abs(r.bal))}${r.bal<-0.0005?" −":""}</td></tr>`}).join("");
 const tE=EXP.reduce((a,x)=>a+x.a,0),tP=paidAll(),b=Math.round((tE-tP)*1000)/1000;
@@ -841,6 +866,7 @@ const mx=Math.max(...Object.values(by),0);
 $("l-ex").innerHTML=pr?`<div class="box">${G.map(([k,name])=>`<div class="loc"><span>${esc(name[L()])}</span><span class="tr"><i style="width:${mx?by[k]/mx*100:0}%"></i></span><span class="num">${f(by[k])}</span></div>`).join("")}<div class="foot"><span>${esc(t("totalExp"))}</span><span class="num">${f(tot)} ${esc(t("cur"))}</span></div></div>`:`<div class="empty">${esc(t("emptyEx"))}</div>`;
 hero();
 };
+let EXS=[];
 const paint=()=>{ids.forEach(id=>{const c=$("c-"+id),d=$("d-"+id);if(document.activeElement!==c)c.value=ST.cost[id]??"";d.checked=!!ST.done[id];$("r-"+id).classList.toggle("done",!!ST.done[id]);c.readOnly=ro;d.disabled=ro});document.querySelectorAll(".rc").forEach(e=>e.innerHTML=recHTML(e.dataset.k));document.querySelectorAll(".pc").forEach(e=>e.innerHTML=phHTML(e.dataset.k));paintMat();totals()};
 const paintMat=()=>{let tot=0,pcs=0,pr=0;matRows().forEach(r=>{$("mq-"+r.c).textContent=r.n;$("mf-"+r.c).innerHTML=r.q.filter(x=>x[2]>0||ST.mq[r.c]&&r.c in ST.mq&&x[0] in ST.mq[r.c]).map(([f,fn,n])=>`<span class="fq${n?"":" z"}"><span class="fn">${esc(fn[L()])}</span>${ro||!canEdit()?`<b class="num">${n}</b>`:`<button data-mm="${r.c}|${f}|-1" aria-label="−">−</button><b class="num">${n}</b><button data-mm="${r.c}|${f}|1" aria-label="+">+</button>`}</span>`).join("")+(ro||!canEdit()?"":`<select class="fq" data-add="${r.c}" aria-label="+"><option value="">+ ${esc(L()==="ar"?"مكان":"Place")}</option>${r.q.filter(x=>!x[2]).map(([f,fn])=>`<option value="${f}">${esc(fn[L()])}</option>`).join("")}</select>`);const ip=$("mp-"+r.c);if(document.activeElement!==ip)ip.value=ST.mp[r.c]??"";ip.readOnly=ro;$("ml-"+r.c).textContent=r.u==null?"—":f(r.tot);tot+=r.tot;pcs+=r.n;if(r.u!=null)pr++});$("mt-tot").textContent=f(tot);$("mt-pcs").textContent=pcs;$("mt-typ").textContent=MAT.length;$("mt-pr").textContent=pr+" / "+MAT.length};
 const canEdit=()=>!ro;
@@ -881,6 +907,24 @@ const path=(RZ?"rz/":"")+"photos/"+k.replace(/[^A-Za-z0-9_-]/g,"_")+"/"+Date.now
 const{error}=await sb.storage.from("receipts").upload(path,b,{contentType:"image/jpeg",upsert:false});if(error)throw error;
 ST.ph[k]=[...phs(k),{id:path,t:"img"}];ok++}catch(e){upMsg["ph:"+k]="upFail"}}
 if(ok&&upMsg["ph:"+k]==="uploading")delete upMsg["ph:"+k];paintPh(k);if(ok)save()};
+
+const expRecs=x=>arecs("e-"+x.r);
+const expGal=(ei,ii)=>{const items=[];let st=0;EXS.forEach((x,k)=>{const rr=expRecs(x);rr.forEach((r,j)=>{if(k===ei&&j===ii)st=items.length;items.push({u:rurl(r.id),pdf:r.t==="pdf",t:x.desc[L()]+" · "+f(x.a),ei:k})})});if(!items.length)return;openGal(items,st,"")};
+const edSlide=(x,k)=>{const rr=expRecs(x);return `<section data-ei="${k}" dir="${L()==="ar"?"rtl":"ltr"}"><div class="edc"><div class="eh"><h2>${esc(x.desc[L()])}</h2><span class="num ea">${f(x.a)}</span></div><div class="meta"><span class="pill t-${esc(x.t)}">${esc(t(x.t))}</span><span class="s-${esc(x.s)}">${esc(t(x.s))}</span><span>${esc(fd(x.d))}</span><span class="num">${esc(x.r)}</span></div>${x.n?`<p class="en">${esc(x.n[L()])}</p>`:""}${x.direct?`<p class="edir">${esc(x.direct[L()])}</p>`:""}${rr.length?`<div class="eim">${rr.map((r,j)=>r.t==="pdf"?`<button data-eg="${k}" data-j="${j}" class="pdfb">PDF ↗</button>`:`<button data-eg="${k}" data-j="${j}" aria-label="Open"><img src="${esc(rurl(r.id))}" alt="" loading="${Math.abs(k-edi)<2?"eager":"lazy"}"></button>`).join("")}</div>`:`<p class="enr">${esc(isNR("e-"+x.r)?t("noRec"):t("noRecYet"))}</p>`}</div></section>`};
+let edi=0;
+const edMark=()=>{$("edc").textContent=(edi+1)+" / "+EXS.length;$("edp").hidden=edi===0;$("edn").hidden=edi===EXS.length-1};
+const edGo=(n,sm)=>{edi=Math.max(0,Math.min(EXS.length-1,n));const sl=$("eds").children[edi];if(sl)$("eds").scrollTo({left:sl.offsetLeft,behavior:sm?"smooth":"auto"});edMark()};
+const openEd=k=>{edi=k;$("eds").innerHTML=EXS.map(edSlide).join("");$("ed").hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(()=>edGo(k,false));$("edx").focus()};
+const closeEd=()=>{$("ed").hidden=true;$("eds").innerHTML="";document.body.style.overflow=$("dsh")&&!$("dsh").hidden?"hidden":"";const r=document.querySelector(`.er[data-ei="${edi}"]`);if(r){r.scrollIntoView({block:"center"});r.focus({preventScroll:true})}};
+$("edx").addEventListener("click",closeEd);$("edp").addEventListener("click",()=>edGo(edi-1,true));$("edn").addEventListener("click",()=>edGo(edi+1,true));
+{let tm;$("eds").addEventListener("scroll",()=>{clearTimeout(tm);tm=setTimeout(()=>{const w=$("eds").clientWidth||1;const n=Math.round($("eds").scrollLeft/w);if(n!==edi){edi=n;edMark()}},60)})}
+$("eds").addEventListener("click",e=>{const b=e.target.closest("[data-eg]");if(b)expGal(+b.dataset.eg,+b.dataset.j)});
+$("l-exp").addEventListener("click",e=>{const v=e.target.closest("[data-view]");const row=e.target.closest(".er");if(!row)return;
+if(v){e.stopPropagation();const x=EXS[+row.dataset.ei],sr=srecs("e-"+x.r).length;expGal(+row.dataset.ei,sr+(+v.dataset.i));return}
+const vs=e.target.closest("[data-views]");if(vs){e.stopPropagation();expGal(+row.dataset.ei,+vs.dataset.i);return}
+if(e.target.closest("button,a,input,label,select,textarea,.rc"))return;openEd(+row.dataset.ei)});
+$("l-exp").addEventListener("keydown",e=>{const row=e.target.classList&&e.target.classList.contains("er")?e.target:null;if(row&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openEd(+row.dataset.ei)}});
+document.addEventListener("keydown",e=>{if($("ed").hidden||!$("lb").hidden)return;if(e.key==="Escape")closeEd();else if(e.key==="ArrowRight")edGo(edi+1,true);else if(e.key==="ArrowLeft")edGo(edi-1,true)});
 const host=document.querySelector(".app");
 host.addEventListener("change",e=>{const el=e.target;if(el.dataset.upph!==undefined){const fs=[...(el.files||[])];if(fs.length)uploadPh(el.dataset.upph,fs)}});
 const rmP={};
@@ -907,13 +951,13 @@ host.addEventListener("keydown",e=>{const v=e.target.closest&&e.target.closest("
 let GI=[],gi=0;
 const gItems=list=>list.map(r=>({u:rurl(r.id),pdf:r.t==="pdf"}));
 const gGo=(n,smooth)=>{if(!GI.length)return;gi=Math.max(0,Math.min(GI.length-1,n));const sl=$("gs").children[gi];if(sl)$("gs").scrollTo({left:sl.offsetLeft,behavior:smooth?"smooth":"auto"});gMark()};
-const gMark=()=>{$("gcount").textContent=GI.length>1?(gi+1)+" / "+GI.length:"";$("gprev").hidden=GI.length<2||gi===0;$("gnext").hidden=GI.length<2||gi===GI.length-1;[...$("gth").children].forEach((b,k)=>b.classList.toggle("on",k===gi));const tb=$("gth").children[gi];if(tb)tb.scrollIntoView({block:"nearest",inline:"center"})};
+const gMark=()=>{if(GI[gi]&&GI[gi].t)$("gtitle").textContent=GI[gi].t;$("gcount").textContent=GI.length>1?(gi+1)+" / "+GI.length:"";$("gprev").hidden=GI.length<2||gi===0;$("gnext").hidden=GI.length<2||gi===GI.length-1;[...$("gth").children].forEach((b,k)=>b.classList.toggle("on",k===gi));const tb=$("gth").children[gi];if(tb)tb.scrollIntoView({block:"nearest",inline:"center"})};
 const openGal=(items,start,title)=>{GI=items;gi=start||0;$("gtitle").textContent=title||"";
 $("gs").innerHTML=items.length?items.map(x=>`<div>${x.pdf?`<a href="${esc(x.u)}" target="_blank" rel="noopener">PDF ↗</a>`:`<img src="${esc(x.u)}" alt="">`}</div>`).join(""):`<div><p class="ge">${esc(t("noRecYet"))}</p></div>`;
 $("gth").innerHTML=items.length>1?items.map((x,k)=>`<button data-g="${k}" aria-label="${k+1}">${x.pdf?"PDF":`<img src="${esc(x.u)}" alt="">`}</button>`).join(""):"";
 $("lb").hidden=false;document.body.style.overflow="hidden";requestAnimationFrame(()=>gGo(gi,false));$("lbx").focus()};
 const openLb=(k,i)=>openGal(gItems(arecs(k)),srecs(k).length+i,"");
-const closeLb=()=>{$("lb").hidden=true;$("gs").innerHTML="";$("gth").innerHTML="";document.body.style.overflow=$("dsh")&&!$("dsh").hidden?"hidden":""};
+const closeLb=()=>{$("lb").hidden=true;$("gs").innerHTML="";$("gth").innerHTML="";document.body.style.overflow=($("dsh")&&!$("dsh").hidden)||!$("ed").hidden?"hidden":"";if(!$("ed").hidden&&GI[gi]&&GI[gi].ei!=null)edGo(GI[gi].ei,false)};
 $("lbx").addEventListener("click",closeLb);
 const stOpen=tr=>{const k=tr.dataset.gk;openGal(gItems(arecs(k)),0,tr.querySelector(".d").firstChild.textContent)};
 $("l-st").addEventListener("click",e=>{const tr=e.target.closest("tr[data-gk]");if(tr)stOpen(tr)});
