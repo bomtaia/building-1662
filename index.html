@@ -279,6 +279,11 @@ button.act:active,.pdb:active{transform:scale(.99)}
 .rp .k b{font-size:20px;font-weight:700}
 .rp h2{font-size:15px;font-weight:700;margin:18px 0 6px;letter-spacing:normal}
 .rp table{width:100%;border-collapse:collapse}
+.rp table.fx{table-layout:fixed}
+.rp[dir=rtl] td.r,.rp[dir=rtl] th.r{text-align:left}
+.rp .rh{gap:24px}.rp .rd{flex:none;white-space:nowrap}
+.rp h1+p,.rp .rh p{line-height:1.5}
+.pvo[hidden]{display:none!important}
 .rp th{font-size:11px;color:#6d6a78;font-weight:600;text-align:start;border-bottom:1.5px solid #18171c;padding:5px 6px}
 .rp td{padding:6px;border-bottom:1px solid #e6e4ee;vertical-align:top}
 .rp td.r,.rp th.r{text-align:end}
@@ -953,7 +958,7 @@ $("l-ex").innerHTML=pr?`<div class="box">${G.map(([k,name])=>`<div class="loc"><
 hero();
 };
 const TI={"food": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2.500 0-3-2-3-5s1.500-6 3-6z\"/></svg>", "Labor": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 17h18M5 17v-2a7 7 0 0 1 14 0v2M10 8.500V5h4v3.500M10 8.500V12M14 8.500V12\"/></svg>", "Items": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9\"/></svg>", "Services": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h11v10H3zM14 10h4l3 3v3h-7\"/><circle cx=\"7.500\" cy=\"17.500\" r=\"2\"/><circle cx=\"17.500\" cy=\"17.500\" r=\"2\"/></svg>", "pay": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg>"};
-const VLOG=[["2.3", "2026-12-23", "Add receipt moved inside the opened card", "إضافة الفاتورة صارت داخل البطاقة لما تفتحها"], ["2.2", "2026-12-23", "Amount due: tap a card to enlarge it with its receipt, swipe to the next", "صفحة المستحق: اضغط البطاقة وتكبر مع فاتورتها، واسحب للي بعدها"], ["2.1", "2026-12-23", "Crop button on every receipt, in the card and the full photo", "زر تعديل القص على كل فاتورة، في البطاقة وفي الصورة المكبرة"], ["2.0", "2026-12-23", "New look: portrait tabs with icons, clearer lists, version history", "مظهر جديد: تبويبات طولية بأيقونات، وقوائم أوضح، وسجل الإصدارات"], ["1.9", "2026-12-23", "Receipts straightened automatically, with a crop editor", "تعديل زوايا الفواتير تلقائياً، مع أداة تعديل القص"], ["1.8", "2026-12-23", "Large expense cards, swipe between them", "بطاقات مصاريف كبيرة والتنقل بينها بالسحب"], ["1.7", "2026-12-22", "Desktop and tablet layouts", "عرض خاص للديسكتوب والتابلت"], ["1.6", "2026-12-21", "Damage report with PDF, share link and photo sizes", "تقرير الأضرار مع PDF ورابط مشاركة وأحجام للصور"], ["1.5", "2026-12-21", "Payment details: PDF, share link and a report per payment", "تفاصيل الدفع: PDF ورابط مشاركة وتقرير لكل دفعة"], ["1.4", "2026-12-18", "Ras Zuwayed added with its own account", "إضافة راس زويد بحساب منفصل"], ["1.3", "2026-12-12", "Amount due card with its unpaid items", "بطاقة المطلوب دفعه مع تفاصيلها"], ["1.2", "2026-12-09", "Excel and PDF reports by date range", "تقارير إكسل و PDF حسب التاريخ"], ["1.1", "2026-12-06", "Account statement and payments", "كشف الحساب والدفعات"], ["1.0", "2026-12-05", "First version of the site", "أول نسخة من الموقع"]];
+const VLOG=[["2.4", "2026-12-23", "All PDFs laid out on A4 pages, no cut lines, with page numbers", "كل ملفات PDF مرتبة على صفحات A4 بدون قص الكلام، مع ترقيم الصفحات"], ["2.3", "2026-12-23", "Add receipt moved inside the opened card", "إضافة الفاتورة صارت داخل البطاقة لما تفتحها"], ["2.2", "2026-12-23", "Amount due: tap a card to enlarge it with its receipt, swipe to the next", "صفحة المستحق: اضغط البطاقة وتكبر مع فاتورتها، واسحب للي بعدها"], ["2.1", "2026-12-23", "Crop button on every receipt, in the card and the full photo", "زر تعديل القص على كل فاتورة، في البطاقة وفي الصورة المكبرة"], ["2.0", "2026-12-23", "New look: portrait tabs with icons, clearer lists, version history", "مظهر جديد: تبويبات طولية بأيقونات، وقوائم أوضح، وسجل الإصدارات"], ["1.9", "2026-12-23", "Receipts straightened automatically, with a crop editor", "تعديل زوايا الفواتير تلقائياً، مع أداة تعديل القص"], ["1.8", "2026-12-23", "Large expense cards, swipe between them", "بطاقات مصاريف كبيرة والتنقل بينها بالسحب"], ["1.7", "2026-12-22", "Desktop and tablet layouts", "عرض خاص للديسكتوب والتابلت"], ["1.6", "2026-12-21", "Damage report with PDF, share link and photo sizes", "تقرير الأضرار مع PDF ورابط مشاركة وأحجام للصور"], ["1.5", "2026-12-21", "Payment details: PDF, share link and a report per payment", "تفاصيل الدفع: PDF ورابط مشاركة وتقرير لكل دفعة"], ["1.4", "2026-12-18", "Ras Zuwayed added with its own account", "إضافة راس زويد بحساب منفصل"], ["1.3", "2026-12-12", "Amount due card with its unpaid items", "بطاقة المطلوب دفعه مع تفاصيلها"], ["1.2", "2026-12-09", "Excel and PDF reports by date range", "تقارير إكسل و PDF حسب التاريخ"], ["1.1", "2026-12-06", "Account statement and payments", "كشف الحساب والدفعات"], ["1.0", "2026-12-05", "First version of the site", "أول نسخة من الموقع"]];
 const paintVer=()=>{const ar=L()==="ar"?3:2;$("verN").textContent="v"+VLOG[0][0];$("verD").textContent=(ar===3?"آخر تحديث ":"Updated ")+fd(VLOG[0][1]);$("verL").innerHTML=VLOG.map(v=>`<li><b class="num">${v[0]}</b><span>${esc(v[ar])}</span><span class="num">${v[1].slice(8)}/${v[1].slice(5,7)}</span></li>`).join("")};
 const CROPI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v15h15M2 7h15v15"/></svg>';
 let edMain=true,EXS=[],EDL=[],edPart={};
@@ -1186,9 +1191,46 @@ catch(e){const c=e&&e.code;$("dlm").textContent=c==="declined"?t("dlNo"):c==="ho
 b.disabled=false});
 const loadS=src=>new Promise((ok,no)=>{const sc=document.createElement("script");sc.src=src;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
 const loadPdf=async()=>{if(!window.html2canvas)await loadS("https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js");if(!(window.jspdf&&window.jspdf.jsPDF))await loadS("https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js");return{h2c:window.html2canvas,J:window.jspdf.jsPDF}};
+// ---- shared A4 page engine: every PDF export goes through here ----
+const A4={w:794,h:1123,top:40,bot:58,x:40};
+const pgFont=(z,w)=>`${w||400} ${z}px "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif`;
+const pgFoot=(g,W,H,i,n,ttl)=>{const k=W/A4.w,ar=L()==="ar",x0=A4.x*k,x1=W-A4.x*k,y=H-(A4.bot-20)*k;g.save();g.fillStyle="#dcdae6";g.fillRect(x0,y,x1-x0,Math.max(1,k));g.fillStyle="#6d6a78";g.font=pgFont(11*k);g.textBaseline="top";g.direction=ar?"rtl":"ltr";g.textAlign=ar?"right":"left";g.fillText(ttl+" · "+t("title"),ar?x1:x0,y+8*k);g.direction="ltr";g.textAlign=ar?"left":"right";g.fillText(i+" / "+n,ar?x0:x1,y+8*k);g.restore()};
+const pgSplit=el=>{const T=el.getBoundingClientRect().top,H=A4.h-A4.top-A4.bot,R=n=>{const r=n.getBoundingClientRect();return[r.top-T,r.bottom-T]};
+const gs=[];let hold=null;const put=u=>{if(hold!==null){u.t=hold;u.first=true;hold=null}gs.push(u)};
+[...el.children].forEach(n=>{const[a,b]=R(n);if(b<=a)return;
+if(n.tagName==="H2"){if(hold===null)hold=a;return}
+if(n.classList.contains("ft")&&gs.length&&hold===null){gs[gs.length-1].b=b;return}
+if(n.tagName!=="TABLE"){put({t:a,b});return}
+const th=n.tHead?R(n.tHead):null,rows=[...n.tBodies[0].rows];
+if(b-(hold===null?a:hold)<=300||rows.length<3){put({t:a,b});return}
+let i=0;while(i<rows.length){const[ra,rb0]=R(rows[i]);let rb=rb0,k=i+1;if(i===0&&k<rows.length-1){rb=R(rows[k])[1];k++}
+if(k===rows.length-1&&rows[k].classList.contains("t")){rb=R(rows[k])[1];k++}
+put({t:i===0?a:ra,b:rb,head:th,first:i===0});i=k}});
+if(hold!==null)gs.push({t:hold,b:el.offsetHeight});
+const pages=[];let c=null;gs.forEach(u=>{const hh=c&&c.head?c.head[1]-c.head[0]:0;if(!c||hh+u.b-c.t>H){c={t:u.t,b:u.b,head:u.head&&!u.first?u.head:null};pages.push(c)}else c.b=u.b});
+const out=[];pages.forEach(q=>{const hh=q.head?q.head[1]-q.head[0]:0;while(q.b-q.t>H-hh+1){out.push({t:q.t,b:q.t+H-hh,head:q.head});q={...q,t:q.t+H-hh}}out.push(q)});return out};
+const pgImg=async u=>{try{const r=await fetch(u,{mode:"cors"});if(!r.ok)return null;const bl=await r.blob();if(!/^image\//.test(bl.type))return null;const ou=URL.createObjectURL(bl);return await new Promise(ok=>{const im=new Image();im.onload=()=>ok(im);im.onerror=()=>ok(null);im.src=ou})}catch(e){return null}};
+const pgWrap=(g,tx,mw,mx)=>{const o=[];let l="";String(tx||"").split(/\s+/).forEach(w=>{const q=l?l+" "+w:w;if(l&&g.measureText(q).width>mw){o.push(l);l=w}else l=q});if(l)o.push(l);return o.length>mx?[...o.slice(0,mx-1),o[mx-1]+"…"]:o};
+// html: report body; shots: [{ref,desc,sub,amt,url|null}] one receipt per page; returns page images + blob
+const mkPDF=async(lib,html,ttl,shots,say)=>{const ar=L()==="ar",el=document.createElement("div");el.className="rp";el.dir=ar?"rtl":"ltr";el.lang=L();el.innerHTML=html;document.body.appendChild(el);
+try{try{await document.fonts.ready}catch(e){}
+const pgs=pgSplit(el),sc=Math.min(2,Math.sqrt(15e6/(A4.w*el.offsetHeight))),keep=n=>n===el||n.contains(el)||el.contains(n);
+const cv=await Promise.race([lib.h2c(el,{scale:sc,backgroundColor:"#ffffff",useCORS:false,logging:false,windowWidth:900,imageTimeout:3000,ignoreElements:n=>!keep(n)&&/^(img|svg|video|iframe|canvas|input|select|button)$/i.test(n.tagName)}),new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),45000))]);
+const N=pgs.length+shots.length,W=Math.round(A4.w*sc),H=Math.round(A4.h*sc),pdf=new lib.J({unit:"pt",format:"a4",compress:true}),pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight(),PV=[];
+const page=(w,h)=>{const c=document.createElement("canvas");c.width=w;c.height=h;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,w,h);return[c,g]};
+const done=(c,g)=>{pgFoot(g,c.width,c.height,PV.length+1,N,ttl);const du=c.toDataURL("image/jpeg",.9);if(PV.length)pdf.addPage();pdf.addImage(du,"JPEG",0,0,pw,ph,undefined,"FAST");PV.push({img:du});c.width=c.height=0};
+pgs.forEach(q=>{const[c,g]=page(W,H);let y=Math.round(A4.top*sc);const cut=(a,b)=>{const sy=Math.max(0,Math.round(a*sc)),sh=Math.min(cv.height-sy,Math.round((b+.6)*sc)-sy);if(sh>0)g.drawImage(cv,0,sy,cv.width,sh,0,y,cv.width,sh);y+=Math.round(b*sc)-sy};if(q.head)cut(...q.head);cut(q.t,q.b);done(c,g)});
+cv.width=cv.height=0;let k=0;
+for(const s of shots){k++;if(say)say(k,shots.length);const im=s.url?await pgImg(s.url):null;const Z=1.7,[c,g]=page(Math.round(A4.w*Z),Math.round(A4.h*Z));g.scale(Z,Z);const x0=A4.x,x1=A4.w-A4.x,xs=ar?x1:x0,xe=ar?x0:x1,al=ar?"right":"left",ae=ar?"left":"right";g.textBaseline="top";
+const tx=(v,x,y,z,w,col,a,ltr)=>{g.font=pgFont(z,w);g.fillStyle=col;g.textAlign=a;g.direction=ltr||!ar?"ltr":"rtl";g.fillText(v,x,y)};
+tx(s.amt,xe,A4.top,19,700,"#18171c",ae,true);const aw=g.measureText(s.amt).width;g.font=pgFont(18,700);g.direction=ar?"rtl":"ltr";const ls=pgWrap(g,s.desc,x1-x0-aw-24,2);ls.forEach((l,i)=>tx(l,xs,A4.top+i*25,18,700,"#18171c",al));
+let y=A4.top+ls.length*25+3;tx(s.sub,xs,y,12.5,400,"#6d6a78",al);y+=25;g.fillStyle="#18171c";g.fillRect(x0,y,x1-x0,2);y+=16;
+const mw=x1-x0,mh=A4.h-A4.bot-y;if(im){const r=Math.min(mw/im.naturalWidth,mh/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;g.imageSmoothingQuality="high";g.drawImage(im,(A4.w-w)/2,y,w,h);URL.revokeObjectURL(im.src)}else tx(s.pdf?(ar?"الفاتورة ملف PDF، افتحها من الموقع":"This receipt is a PDF file. Open it on the site"):t("missing"),xs,y+10,14,400,"#6d6a78",al);
+g.setTransform(1,0,0,1,0,0);done(c,g);await new Promise(r=>setTimeout(r,0))}
+return{PV,blob:new Blob([pdf.output("blob")],{type:"application/pdf"})}}finally{el.remove()}};
 const reportHTML=R=>{
 const ar=L()==="ar",li=ar?1:0,cur=esc(t("cur"));
-const one=R.from&&R.from===R.to;const dayExp=EXP.filter(x=>inR(x.d,R)),dayTot=dayExp.reduce((a,x)=>a+x.a,0);
+const one=R.from&&R.from===R.to;const dayExp=EXP.filter(x=>inR(x.d,R)).sort((a,b)=>(a.d||"").localeCompare(b.d||"")),dayTot=dayExp.reduce((a,x)=>a+x.a,0);
 const doneDay=[];G.forEach(([k,name,items])=>items.forEach((it,i)=>{const id=k+"-"+(i+1);if(ST.done[id]&&inR(ST.doneAt[id],R))doneDay.push([name[L()],it[li],id])}));
 const doneN=ids.filter(id=>ST.done[id]).length;
 const open=G.map(([k,name,items])=>{const n=items.length,d=items.filter((_,i)=>ST.done[k+"-"+(i+1)]).length;return[name[L()],d,n]});
@@ -1196,7 +1238,7 @@ const mr=matRows();
 const rs=k=>arecs(k).length?`<span class="ok">${esc(t("hasRec"))}</span>`:isNR(k)?esc(t("noRec")):`<span class="ms">${esc(t("missing"))}</span>`;
 return `<div class="rh"><div><h1>${esc(one?t("r_title"):t("r_title2"))}</h1><p>${esc(t("title"))} · ${esc(t("addr"))}</p></div><div class="rd"><b>${esc(rLabel(R))}</b></div></div>
 <div class="k"><div><small>${esc(one?t("r_today"):t("r_period"))}</small><b class="num">${f(dayTot)}</b> ${cur}</div><div><small>${esc(t("r_owed"))}</small><b class="num">${f(sum(EXP,x=>x.t==="Labor"&&x.s==="Unpaid"))}</b> ${cur}</div><div><small>${esc(t("r_spentAll"))}</small><b class="num">${f(sum(EXP,x=>x.s==="Paid"))}</b> ${cur}</div><div><small>${esc(t("r_jobs"))}</small><b class="num">${doneN} / ${ids.length}</b></div></div>
-<h2>${esc(t("r_expDay"))}</h2>${dayExp.length?`<table><thead><tr><th>${esc(t("x_desc"))}</th><th>${esc(t("x_type"))}</th><th>${esc(t("x_status"))}</th><th>${esc(t("r_rec"))}</th><th class="r">${esc(t("x_amt"))}</th></tr></thead><tbody>${dayExp.map(x=>`<tr><td>${esc(x.desc[L()])}${x.n?`<br><span style="color:#6d6a78;font-weight:300;font-size:11.5px">${esc(x.n[L()])}</span>`:""}</td><td>${esc(t(x.t))}</td><td>${esc(t(x.s))}</td><td>${rs("e-"+x.r)}</td><td class="r num">${f(x.a)}</td></tr>`).join("")}<tr class="t"><td colspan="4">${esc(t("r_day"))}</td><td class="r num">${f(dayTot)}</td></tr></tbody></table>`:`<div class="em">${esc(t("r_none"))}</div>`}
+<h2>${esc(t("r_expDay"))}</h2>${dayExp.length?`<table class="fx"><colgroup><col><col style="width:78px"><col style="width:84px"><col style="width:100px"><col style="width:86px"></colgroup><thead><tr><th>${esc(t("x_desc"))}</th><th>${esc(t("x_type"))}</th><th>${esc(t("x_status"))}</th><th>${esc(t("r_rec"))}</th><th class="r">${esc(t("x_amt"))}</th></tr></thead><tbody>${dayExp.map(x=>`<tr><td>${esc(x.desc[L()])}${x.n?`<br><span style="color:#6d6a78;font-weight:300;font-size:11.5px">${esc(x.n[L()])}</span>`:""}</td><td>${esc(t(x.t))}</td><td>${esc(t(x.s))}</td><td>${rs("e-"+x.r)}</td><td class="r num">${f(x.a)}</td></tr>`).join("")}<tr class="t"><td colspan="4">${esc(one?t("r_day"):t("r_period"))}</td><td class="r num">${f(dayTot)}</td></tr></tbody></table>`:`<div class="em">${esc(t("r_none"))}</div>`}
 <h2>${esc(t("payT"))}</h2><table><tbody><tr><td>${esc(t("payExp"))}</td><td class="r num">${f(EXP.reduce((a,x)=>a+x.a,0))}</td></tr><tr><td>${esc(t("payTr"))}</td><td class="r num">${f(paidAll())}</td></tr><tr class="t"><td>${esc((()=>{const b=Math.round((EXP.reduce((a,x)=>a+x.a,0)-paidAll())*1000);return b===0?t("paySettled"):b>0?t("payDue"):t("payAdv")})())}</td><td class="r num">${f(Math.abs(EXP.reduce((a,x)=>a+x.a,0)-paidAll()))}</td></tr></tbody></table>
 <h2>${esc(t("r_jobsDay"))}</h2>${doneDay.length?`<table><thead><tr><th>${esc(t("r_loc"))}</th><th>${esc(t("r_job"))}</th><th>${esc(t("r_rec"))}</th></tr></thead><tbody>${doneDay.map(([l,j,id])=>`<tr><td>${esc(l)}</td><td>${esc(j)}</td><td>${rs(id)}</td></tr>`).join("")}</tbody></table>`:`<div class="em">${esc(t("r_none"))}</div>`}
 <h2>${esc(t("r_open"))}</h2><table><thead><tr><th>${esc(t("r_loc"))}</th><th class="r">${esc(t("done"))}</th><th class="r">${esc(t("r_left"))}</th><th style="width:34%">${esc(t("r_prog"))}</th></tr></thead><tbody>${open.map(([l,d,n])=>`<tr><td>${esc(l)}</td><td class="r num">${d}</td><td class="r num">${n-d}</td><td><div class="bar"><i style="width:${n?d/n*100:0}%"></i></div></td></tr>`).join("")}</tbody></table>
@@ -1206,20 +1248,9 @@ $("pdb").addEventListener("click",async()=>{
 if(!downloads)return;const b=$("pdb");b.disabled=true;$("dlm").textContent=t("pdfMaking");
 const R=pdDay||{from:today(),to:today()};pdDay=null;
 let lib;try{lib=await loadPdf()}catch(e){$("dlm").textContent=t("dlLib");b.disabled=false;return}
-const el=document.createElement("div");el.className="rp";el.dir=L()==="ar"?"rtl":"ltr";el.lang=L();el.innerHTML=reportHTML(R);document.body.appendChild(el);
-try{try{await document.fonts.ready}catch(e){}
-const mob=/iPhone|iPad|Android/i.test(navigator.userAgent);
-const keep=n=>n===el||n.contains(el)||el.contains(n);
-const job=lib.h2c(el,{scale:mob?1.5:2,backgroundColor:"#ffffff",useCORS:false,logging:false,windowWidth:900,imageTimeout:3000,ignoreElements:n=>!keep(n)&&/^(img|svg|video|iframe|canvas|input|select|button)$/i.test(n.tagName)});
-const cv=await Promise.race([job,new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),45000))]);
-const pdf=new lib.J({unit:"pt",format:"a4",compress:true});const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
-const pxPerPt=cv.width/pw,pagePx=Math.floor(ph*pxPerPt);let y=0,first=true;
-while(y<cv.height){const h=Math.min(pagePx,cv.height-y);const c2=document.createElement("canvas");c2.width=cv.width;c2.height=h;const g=c2.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c2.width,h);g.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
-if(!first)pdf.addPage();pdf.addImage(c2.toDataURL("image/jpeg",.92),"JPEG",0,0,pw,h/pxPerPt);first=false;y+=h}
-const blob=pdf.output("blob");
-const r=await downloads.save({filename:(RZ?"Ras-Zuwayed-Report-":"Building-1662-Report-")+rFile(R)+".pdf",data:blob});}
+try{const{PV,blob}=await mkPDF(lib,reportHTML(R),t(R.from===R.to?"r_title":"r_title2"),[]);openPv(PV,blob,(RZ?"Ras-Zuwayed-Report-":"Building-1662-Report-")+rFile(R)+".pdf",t(R.from===R.to?"r_title":"r_title2"));$("dlm").textContent=""}
 catch(e){const c=e&&e.code;$("dlm").textContent=c==="declined"?t("dlNo"):c==="host_unavailable"?(L()==="ar"?"افتح الصفحة من المتصفح أو الكمبيوتر عشان تنزل التقرير.":"Open the page in a browser or on a computer to download the report."):t("dlFail")}
-el.remove();b.disabled=false});
+b.disabled=false});
 let pdDay=null,dmMode="pdf";
 const firstDay=()=>EXP.map(x=>x.d).filter(Boolean).sort()[0]||today();
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
@@ -1265,7 +1296,7 @@ const closeDue=()=>{$("dsh").hidden=true;dueRef=null;if($("lb").hidden)document.
 const dueHTML=V=>{const cur=esc(t("cur")),its=[...V.items].sort((a,b)=>(a.x.d||"").localeCompare(b.x.d||""));
 const rs=k=>arecs(k).length?`<span class="ok">${esc(t("hasRec"))}</span>`:isNR(k)?esc(t("noRec")):`<span class="ms">${esc(t("missing"))}</span>`;
 const grp=["Labor","Items","Services"].map(ty=>{const L2=its.filter(o=>o.x.t===ty);if(!L2.length)return "";const st=L2.reduce((a,o)=>a+o.amt,0);
-return `<h2>${esc(t(ty))}</h2><table><thead><tr><th>${esc(t("x_date"))}</th><th>${esc(t("x_desc"))}</th><th>${esc(t("dRef"))}</th><th>${esc(t("r_rec"))}</th><th class="r">${esc(V.col)}</th></tr></thead><tbody>${L2.map(({x,amt,part})=>`<tr><td class="num" style="white-space:nowrap">${esc(fd(x.d))}</td><td>${esc(x.desc[L()])}${x.n?`<br><span style="color:#6d6a78;font-weight:300;font-size:11px">${esc(x.n[L()])}</span>`:""}${part?`<br><span style="color:#6d6a78;font-size:11px">${esc(V.partL)} ${f(x.a)}</span>`:""}</td><td style="font-size:11px;color:#6d6a78">${esc(x.r)}</td><td style="font-size:11.5px">${rs("e-"+x.r)}</td><td class="r num">${f(amt)}</td></tr>`).join("")}<tr class="t"><td colspan="4">${esc(t(ty))}</td><td class="r num">${f(st)}</td></tr></tbody></table>`}).join("");
+return `<h2>${esc(t(ty))}</h2><table class="fx"><colgroup><col style="width:142px"><col><col style="width:120px"><col style="width:100px"><col style="width:80px"></colgroup><thead><tr><th>${esc(t("x_date"))}</th><th>${esc(t("x_desc"))}</th><th>${esc(t("dRef"))}</th><th>${esc(t("r_rec"))}</th><th class="r">${esc(V.col)}</th></tr></thead><tbody>${L2.map(({x,amt,part})=>`<tr><td style="white-space:nowrap;font-size:12px">${esc(fd(x.d))}</td><td>${esc(x.desc[L()])}${x.n?`<br><span style="color:#6d6a78;font-weight:300;font-size:11px">${esc(x.n[L()])}</span>`:""}${part?`<br><span style="color:#6d6a78;font-size:11px">${esc(V.partL)} ${f(x.a)}</span>`:""}</td><td style="font-size:11px;color:#6d6a78;white-space:nowrap"><span dir="ltr">${esc(x.r)}</span></td><td style="font-size:11.5px">${rs("e-"+x.r)}</td><td class="r num">${f(amt)}</td></tr>`).join("")}<tr class="t"><td colspan="4">${esc(t(ty))}</td><td class="r num">${f(st)}</td></tr></tbody></table>`}).join("");
 return `<div class="rh"><div><h1>${esc(V.title)}</h1><p>${esc(t("title"))} · ${esc(t("addr"))}</p>${V.ref?`<p>${esc(V.sub)}</p>`:""}</div><div class="rd"><b>${esc(fd(V.ref?V.p.d:today()))}</b></div></div>
 <div class="k" style="grid-template-columns:repeat(3,1fr)">${V.kpis.map(([l,v])=>`<div><small>${esc(l)}</small><b class="num">${esc(v)}</b></div>`).join("")}</div>
 ${its.length?(V.ref?`<h2 style="font-size:17px">${esc(t("pCovL"))}</h2>`:"")+grp:`<div class="em">${esc(V.empty)}</div>`}
@@ -1274,25 +1305,13 @@ ${its.length?(V.ref?`<h2 style="font-size:17px">${esc(t("pCovL"))}</h2>`:"")+grp
 $("dpb").addEventListener("click",async()=>{const b=$("dpb"),m=$("dpm");if(!downloads){m.textContent=t("dlFail");return}b.disabled=true;m.textContent=t("pdfMaking");
 const V=dView(dueRef);
 let lib;try{lib=await loadPdf()}catch(e){m.textContent=t("dlLib");b.disabled=false;return}
-const el=document.createElement("div");el.className="rp";el.dir=L()==="ar"?"rtl":"ltr";el.lang=L();el.innerHTML=dueHTML(V);document.body.appendChild(el);
-try{try{await document.fonts.ready}catch(e){}
-const mob=/iPhone|iPad|Android/i.test(navigator.userAgent);const keep=n=>n===el||n.contains(el)||el.contains(n);
-const job=lib.h2c(el,{scale:mob?1.5:2,backgroundColor:"#ffffff",useCORS:false,logging:false,windowWidth:900,imageTimeout:3000,ignoreElements:n=>!keep(n)&&/^(img|svg|video|iframe|canvas|input|select|button)$/i.test(n.tagName)});
-const cv=await Promise.race([job,new Promise((_,no)=>setTimeout(()=>no(new Error("timeout")),45000))]);
-const pdf=new lib.J({unit:"pt",format:"a4",compress:true});const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();
-const PV=[];const pxPerPt=cv.width/pw,pagePx=Math.floor(ph*pxPerPt);let y=0,first=true;
-while(y<cv.height){const h=Math.min(pagePx,cv.height-y);const c2=document.createElement("canvas");c2.width=cv.width;c2.height=h;const g=c2.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c2.width,h);g.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
-const du=c2.toDataURL("image/jpeg",.92);PV.push({img:du});if(!first)pdf.addPage();pdf.addImage(du,"JPEG",0,0,pw,h/pxPerPt);first=false;y+=h}
-const ld=u=>new Promise(async(ok)=>{try{const r=await fetch(u,{mode:"cors"});if(!r.ok)return ok(null);const bl=await r.blob();if(!/^image\//.test(bl.type))return ok(null);const ou=URL.createObjectURL(bl);const im=new Image();im.onload=()=>{const sc=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(ou);ok({d:c.toDataURL("image/jpeg",.82),w:c.width,h:c.height})};im.onerror=()=>{URL.revokeObjectURL(ou);ok(null)};im.src=ou}catch(e){ok(null)}});
-const all=[];if(V.ref)srecs("p-"+V.ref).forEach((id,i,arr)=>all.push([{r:V.ref,d:V.p.d},V.amt,id,i,arr.length]));
-[...V.items].sort((a,b)=>(a.x.d||"").localeCompare(b.x.d||"")).forEach(({x,amt})=>arecs("e-"+x.r).forEach((id,i,arr)=>all.push([x,amt,id,i,arr.length])));
-let nI=0;for(const [x,amt,id,i,n] of all){nI++;m.textContent=(L()==="ar"?"جاري إضافة صور الأرصدة ":"Adding receipt photos ")+nI+" / "+all.length;
-const im=id.t==="pdf"?null:await ld(rurl(id.id));pdf.addPage();pdf.setFont("helvetica","bold");pdf.setFontSize(13);pdf.text(x.r+(n>1?"  ("+(i+1)+"/"+n+")":""),36,40);
-pdf.setFont("helvetica","normal");pdf.setFontSize(10.5);pdf.setTextColor(110,106,120);pdf.text(x.d+"   ·   "+f(amt)+" BHD",36,57);pdf.setTextColor(24,23,28);
-PV.push({cap:x.r+(n>1?" ("+(i+1)+"/"+n+")":""),sub:fd(x.d)+" · "+f(amt)+" "+t("cur"),img:im?im.d:null});if(im){const mw=pw-72,mh=ph-110,k=Math.min(mw/im.w,mh/im.h);const w=im.w*k,h=im.h*k;pdf.addImage(im.d,"JPEG",(pw-w)/2,75,w,h)}else{pdf.text("Receipt file could not be added (not an image). Open it on the site.",36,90)}}
-const fn=(RZ?"Ras-Zuwayed-":"Building-1662-")+(V.ref?"Payment-"+V.p.d+"-"+V.ref:"Payment-Details-"+today())+".pdf";openPv(PV,new Blob([pdf.output("blob")],{type:"application/pdf"}),fn,V.title);m.textContent="";}
+try{const all=[],sh=(x,desc,amt,id,i,n)=>all.push({desc:desc+(n>1?" ("+(i+1)+"/"+n+")":""),sub:x.r+" · "+fd(x.d),amt:f(amt)+" "+t("cur"),pdf:id.t==="pdf",url:id.t==="pdf"?null:rurl(id.id)});
+if(V.ref)srecs("p-"+V.ref).forEach((id,i,q)=>sh({r:V.ref,d:V.p.d},t("pTrans"),V.amt,id,i,q.length));
+[...V.items].sort((a,b)=>(a.x.d||"").localeCompare(b.x.d||"")).forEach(({x,amt})=>arecs("e-"+x.r).forEach((id,i,q)=>sh(x,x.desc[L()],amt,id,i,q.length)));
+const{PV,blob}=await mkPDF(lib,dueHTML(V),V.title,all,(i,n)=>{m.textContent=(L()==="ar"?"جاري إضافة صور الأرصدة ":"Adding receipt photos ")+i+" / "+n});
+openPv(PV,blob,(RZ?"Ras-Zuwayed-":"Building-1662-")+(V.ref?"Payment-"+V.p.d+"-"+V.ref:"Payment-Details-"+today())+".pdf",V.title);m.textContent="";}
 catch(e){console.error("duepdf",e&&e.message||e);const c=e&&e.code;m.textContent=c==="declined"?t("dlNo"):t("dlFail")}
-el.remove();b.disabled=false});
+b.disabled=false});
 let pvB=null,pvN="";
 const openPv=(pages,blob,fn,ttl,opt)=>{$("pvo").hidden=!opt;pvB=blob;pvN=fn;$("pvt").textContent=ttl||t("dTitle");$("pvp").innerHTML=pages.map(p=>p.cap!==undefined?`<div class="pvg"><b class="num">${esc(p.cap)}</b><small class="num">${esc(p.sub)}</small>${p.img?`<img src="${p.img}" alt="">`:`<em>${esc(t("missing"))}</em>`}</div>`:`<div class="pvg pvr"><img src="${p.img}" alt=""></div>`).join("");$("pv").hidden=false;$("pvp").scrollTop=0;$("pvd").focus()};
 const closePv=()=>{$("pv").hidden=true;$("pvp").innerHTML="";pvB=null};
@@ -1369,8 +1388,9 @@ const nt=dNote(s)?noteB(dNote(s)):null;const rows=[];for(let i=0;i<s.items.lengt
 const parts=[hb,th,nt,rows.shift()].filter(Boolean);blocks.push({h:parts.reduce((a,p)=>a+p.h,0)+10,draw:async(g,x,y)=>{let yy=y;for(const p of parts){await p.draw(g,x,yy);yy+=p.h}}});rows.forEach(r=>blocks.push(r))};
 C.forEach((s,i)=>secB(s,i?"":t("dmCommon")));F.forEach((s,i)=>secB(s,i?"":t("dmFlats")));
 if(dry){let np=0,yy=0,st=false;for(const bk of blocks){if(!st||yy+bk.h>HB){np++;yy=0;st=true}yy+=bk.h+6}return np}
+const NP=await dmGen(cols,true);
 const PV=[];let pc=null,g=null,y=0;
-const flush=()=>{if(!pc)return;const du=pc.toDataURL("image/jpeg",.8);if(PV.length)pdf.addPage();pdf.addImage(du,"JPEG",0,0,pw,ph);PV.push({img:du});pc.width=pc.height=0;pc=null};
+const flush=()=>{if(!pc)return;pgFoot(g,PW,PH,PV.length+1,NP,t("tDm"));const du=pc.toDataURL("image/jpeg",.8);if(PV.length)pdf.addPage();pdf.addImage(du,"JPEG",0,0,pw,ph);PV.push({img:du});pc.width=pc.height=0;pc=null};
 const newP=()=>{flush();pc=document.createElement("canvas");pc.width=PW;pc.height=PH;g=pc.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,PW,PH);y=0};
 let i=0;for(const bk of blocks){i++;if(m)m.textContent=(ar?"جاري تجهيز الصفحات ":"Preparing pages ")+i+" / "+blocks.length;
 if(!pc||y+bk.h>HB)newP();await bk.draw(g,M,M+y);y+=bk.h+6;await new Promise(r=>setTimeout(r,0))}
