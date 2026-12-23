@@ -178,10 +178,11 @@ button{font:inherit;color:inherit}
 </style>
 <div class="sec"><h2 data-t="details">Details</h2></div>
 <div class="tiles">
-<div class="tile pur" id="duetile" role="button" tabindex="0" aria-label="To pay Mofijul: details"><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span><small data-t="dueM">To pay Mofijul</small><svg class="wave" viewBox="0 0 200 70" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="1.2"><path id="wv" d="M0 50 C40 10 70 70 110 35 S170 5 200 25"/><use href="#wv" y="8"/><use href="#wv" y="16"/><use href="#wv" y="24"/><use href="#wv" y="-8"/></svg><span class="n num"><sup>BHD</sup><span id="ow"></span></span><small class="osub" id="owsub"></small></div>
-<div class="tile"><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="n num"><sup>BHD</sup><span id="pw"></span></span><small data-t="paidW">Paid to workers</small></div>
-<div class="tile"><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18l-2 12H5zM8 7V5h8v2"/></svg></span><span class="n num"><sup>BHD</sup><span id="it"></span></span><small data-t="items">Items</small></div>
-<div class="tile wh"><div><small data-t="expRep">Expected repairs</small><div class="n num" style="font-size:24px;font-weight:700"><span id="ex">0.000</span> <span style="font-size:13px;opacity:.7">BHD</span></div></div><div style="text-align:end"><small data-t="services">Services</small><div class="num" style="font-weight:700;font-size:18px" id="sv"></div></div></div>
+<div class="tile pur" id="duetile" role="button" tabindex="0" aria-label="To pay Mofijul: details"><span class="hi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h11v4M4 7v10a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2zM16 14h.01"/></svg></span><span class="tt"><small data-t="dueM">To pay Mofijul</small><small class="osub" id="owsub"></small></span><span class="n num"><sup>BHD</sup><span id="ow"></span></span></div>
+<div class="tile"><span class="hi h-Labor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17h18M5 17v-2a7 7 0 0 1 14 0v2M10 8.500V5h4v3.500M10 8.500V12M14 8.500V12"/></svg></span><span class="tt"><small data-t="paidW">Paid to workers</small><span class="n num" id="pw">0.000</span></span></div>
+<div class="tile"><span class="hi h-Items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg></span><span class="tt"><small data-t="items">Items</small><span class="n num" id="it">0.000</span></span></div>
+<div class="tile"><span class="hi h-Services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7"/><circle cx="7.500" cy="17.500" r="2"/><circle cx="17.500" cy="17.500" r="2"/></svg></span><span class="tt"><small data-t="services">Services</small><span class="n num" id="sv">0.000</span></span></div>
+<div class="tile"><span class="hi h-exp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tt"><small data-t="expRep">Expected repairs</small><span class="n num" id="ex">0.000</span></span></div>
 </div>
 
 <style>
@@ -301,8 +302,8 @@ button.act:active,.pdb:active{transform:scale(.99)}
 .row .amt{font-size:18px;font-weight:700}
 .meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--mute);align-items:center}
 .pill{padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700}
-.t-Labor{background:var(--purSoft);color:var(--pur)}
-.t-Items{background:color-mix(in srgb,var(--lime) 55%,var(--card));color:#3d5a14}
+.t-Labor{background:var(--purSoft);color:light-dark(#6a59c4,#b3a6f5)}
+.t-Items{background:light-dark(#e2f0c8,#34402a);color:light-dark(#3d5a14,#cfe8a4)}
 .t-Services{background:light-dark(#ececf1,#33323a);color:var(--ink)}
 .s-Paid{color:var(--grn);font-weight:600}.s-Unpaid{color:var(--red);font-weight:600}.s-Part{color:light-dark(#b45309,#fbbf24);font-weight:600}
 .note{grid-column:1/-1;font-size:14px;font-weight:300;color:var(--mute);margin:0}
@@ -318,16 +319,16 @@ button.act:active,.pdb:active{transform:scale(.99)}
 @media(max-width:420px){.bal{grid-template-columns:repeat(2,minmax(0,1fr))}.bal div:last-child{grid-column:1/-1}}
 .empty{background:var(--card);border:1.5px dashed var(--line);border-radius:20px;padding:20px;color:var(--mute);font-size:15px}
 </style>
-<button class="stb" id="stbtn"><span class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h10l4 4v14H5zM8 9h8M8 13h8M8 17h5"/></svg></span><span class="st1"><b data-t="tSt">Statement</b><small data-t="stBtnSub">Every expense and payment, with receipts</small></span><span class="sv"><small id="stbl"></small><span class="num" id="stbv"></span></span></button>
-<div class="dl" id="dl" hidden><div class="acts"><div class="act pdc"><button class="pdb" id="dlb"><span class="ai xl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3h10l4 4v14H5z"/><path d="M8.5 10.5l5 6M13.5 10.5l-5 6"/></svg></span><b data-t="xlT">Excel report</b><small data-t="xlS">For the accountant, every sheet</small></button><button class="dch" data-mode="xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="dchT">Other dates</span></button></div><div class="act pdc"><button class="pdb" id="pdb"><span class="ai pd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg></span><b data-t="pdfT">Daily report</b><small data-t="pdfS">PDF for the building owner</small></button><button class="dch" data-mode="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="dchT">Other date</span></button></div></div><span class="dlm" id="dlm"></span></div>
+<div class="lst"><button class="lc1 lcm stl" id="stbtn"><span class="hi h-Labor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM8 9h8M8 13h8M8 17h5"/></svg></span><span class="tt"><b data-t="tSt">Statement</b><small data-t="stBtnSub">Every expense and payment, with receipts</small></span><span class="sv"><small id="stbl"></small><span class="num" id="stbv"></span></span></button></div>
+<div class="dl" id="dl" hidden><div class="lst"><div class="lc1"><button class="lcm" id="dlb"><span class="hi h-Items"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM9 11l6 6M15 11l-6 6"/></svg></span><span class="tt"><b data-t="xlT">Excel report</b><small data-t="xlS">For the accountant, every sheet</small></span></button><button class="dch" data-mode="xlsx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="dchT">Other dates</span></button></div><div class="lc1"><button class="lcm" id="pdb"><span class="hi h-pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6"/></svg></span><span class="tt"><b data-t="pdfT">Daily report</b><small data-t="pdfS">PDF for the building owner</small></span></button><button class="dch" data-mode="pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-t="dchT">Other dates</span></button></div></div><span class="dlm" id="dlm"></span></div>
 </aside><main class="main"><nav class="tabs" role="tablist" id="tabs">
-<button role="tab" data-p="expenses" aria-selected="true"><span data-t="tExp">Expenses</span><span class="c num" id="c-exp"></span></button>
-<button role="tab" data-p="maintenance" aria-selected="false"><span data-t="tMt">Needs maintenance</span><span class="c num" id="c-mt"></span></button>
-<button role="tab" data-p="materials" aria-selected="false"><span data-t="tMat">Parts</span><span class="c num" id="c-mat"></span></button>
-<button role="tab" data-p="expected" aria-selected="false"><span data-t="tEx">Expected</span></button>
-<button role="tab" data-p="statement" aria-selected="false"><span data-t="tSt">Statement</span></button>
-<button role="tab" data-p="damage" aria-selected="false"><span data-t="tDm">Damage report</span><span class="c num" id="c-dm"></span></button>
-<button role="tab" data-p="rates" aria-selected="false"><span data-t="tRt">Rates</span></button>
+<button role="tab" data-p="expenses" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span data-t="tExp">Expenses</span><span class="c num" id="c-exp"></span></button>
+<button role="tab" data-p="maintenance" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.500 6.500a4.500 4.500 0 0 1 5.700-1.300l-3 3 .6 2 2 .6 1.400-3A4.500 4.500 0 0 1 15 12.500L7.500 20a2.100 2.100 0 0 1-3-3L12 9.500a4.500 4.500 0 0 1 2.500-3z"/></svg><span data-t="tMt">Needs maintenance</span><span class="c num" id="c-mt"></span></button>
+<button role="tab" data-p="materials" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9"/></svg><span data-t="tMat">Parts</span><span class="c num" id="c-mat"></span></button>
+<button role="tab" data-p="expected" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="tEx">Expected</span></button>
+<button role="tab" data-p="statement" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM8 9h8M8 13h8M8 17h5"/></svg><span data-t="tSt">Statement</span></button>
+<button role="tab" data-p="damage" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.500"/></svg><span data-t="tDm">Damage report</span><span class="c num" id="c-dm"></span></button>
+<button role="tab" data-p="rates" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h8l8 8-8 8-8-8zM8.500 8.500h.01"/></svg><span data-t="tRt">Rates</span></button>
 </nav>
 
 <section class="panel" id="expenses"><h2 data-t="tExp">Expenses</h2><p class="sub" data-t="expSub">Every payment and worker day, newest first.</p><div id="l-exp"></div><div class="foot"><span data-t="totRec">Total recorded</span><span class="num" id="f-exp"></span></div><div id="l-pay"></div></section>
@@ -495,6 +496,63 @@ select.fq{font-weight:500;font-size:16px;font-family:inherit;color:var(--pur);ba
 <section class="panel" id="statement" hidden><h2 data-t="tSt">Statement</h2><p class="sub" data-t="stSub">Every expense and every payment in date order. Payments settle the oldest expenses first; the balance is what is still owed.</p><div class="bal" id="st-bal"></div><div class="box" style="overflow-x:auto"><table class="st"><thead><tr><th data-t="x_date">Date</th><th data-t="x_desc">Description</th><th class="r" data-t="stExp">Expense</th><th class="r" data-t="stPay">Paid</th><th class="r" data-t="stBal">Balance</th></tr></thead><tbody id="l-st"></tbody><tfoot id="f-st"></tfoot></table></div></section>
 <section class="panel" id="damage" hidden><h2 data-t="tDm">Damage report</h2><p class="sub" data-t="dmSub">Photos of the damage found, common areas first, then each flat.</p><label class="dmtg"><input type="checkbox" id="dmrt" checked><span data-t="dmShowOk">Show “Repaired” marks</span></label><div class="dpr dmshr" id="dmshr"><button class="dpb" id="dmpb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="dPdf">Download PDF</span></button><button class="dpb dsb" id="dmsb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg><span data-t="dShare">Share link</span></button></div><p class="dpm" id="dmsm" aria-live="polite"></p><div id="l-dm"></div></section>
 <section class="panel" id="rates" hidden><h2 data-t="tRt">Rates</h2><p class="sub" data-t="rtSub">Used to price the worker days.</p><div class="box" style="overflow-x:auto"><table><thead><tr><th data-t="who">Who</th><th class="r" data-t="amount">Amount</th><th data-t="per">Per</th></tr></thead><tbody id="l-rt"></tbody></table></div></section></main>
+<style>
+.hi{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--purSoft);color:light-dark(#6a59c4,#b3a6f5)}
+.hi svg{width:21px;height:21px}
+.h-Items{background:light-dark(#e2f0c8,#34402a);color:light-dark(#3d5a14,#cfe8a4)}
+.h-Services{background:light-dark(#fdebd3,#43341f);color:light-dark(#96550a,#f6c67f)}
+.h-exp{background:light-dark(#ececf1,#34333c);color:var(--mute)}
+.h-pdf{background:light-dark(#fde4e7,#45272d);color:light-dark(#b52c3d,#ff9fab)}
+.h-pay{background:light-dark(#dff2e4,#213d2b);color:light-dark(#23733a,#8fdca5)}
+:root[dir=rtl] .h-pay svg{transform:scaleX(-1)}
+.tt{flex:1;min-width:0;display:flex;flex-direction:column}
+.tile{flex-direction:row;align-items:center;gap:11px;min-height:0;padding:13px;border-radius:20px}
+.tile .hi{width:38px;height:38px;border-radius:12px}
+.tile .n{margin:0;font-size:18px;line-height:1.3}
+.tile small{font-weight:500;line-height:1.35}
+.tile.pur{grid-column:1/-1;grid-row:auto;padding:16px;padding-inline-end:38px}
+.tile.pur .hi{width:42px;height:42px;background:rgba(255,255,255,.18);color:#fff}
+.tile.pur small{font-size:15.5px;font-weight:600;color:#fff}
+.tile.pur .n{font-size:26px}
+.tile.pur::after{top:50%;transform:translateY(-54%)}
+.lst{display:grid;gap:8px}
+.lst+.dl{margin-top:8px}
+.sec+.tiles+*{margin-top:0}
+.tiles~.lst{margin-top:10px}
+.lc1{display:flex;align-items:center;gap:8px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 13px}
+.lcm{display:flex;align-items:center;gap:12px;text-align:start;cursor:pointer;color:var(--ink);font:inherit}
+.lc1>.lcm{flex:1;border:0;background:none;padding:0;min-height:44px}
+.lc1:active{transform:scale(.99)}
+.lcm b{font-size:16px;font-weight:700;line-height:1.35}
+.lcm small{font-size:13px;color:var(--mute);line-height:1.35}
+.lcm[disabled]{opacity:.6;cursor:wait}
+.lcm .sv{flex:none;text-align:end}.lcm .sv small{display:block}.lcm .sv .num{font-size:18px;font-weight:700}
+.lc1 .dch{margin:0;flex:none;min-height:44px}
+.tabs{gap:7px;margin-inline:-16px;padding-inline:16px}
+.tabs button{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:8px;width:94px;height:118px;padding:12px 9px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;line-height:1.25;text-align:start;scroll-snap-align:start}
+.tabs svg{width:23px;height:23px;flex:none;color:light-dark(#6a59c4,#b3a6f5)}
+.tabs button[aria-selected=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.tabs button[aria-selected=true] svg{color:#fff}
+.tabs .c{position:absolute;top:13px;right:10px;margin:0;font-size:12px;font-weight:700}
+:root[dir=rtl] .tabs .c{right:auto;left:10px}
+.row{grid-template-columns:42px minmax(0,1fr) auto;column-gap:12px;padding:14px}
+.row>.hi{grid-row:1/span 2}
+.row>h3{line-height:1.35}
+.row>.meta{grid-column:2/-1}
+.row>.note,.row>.rc{grid-column:2/-1}
+.row .note{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+:root .row .rc,:root[dir=rtl] .row .rc{padding:6px 0 0}
+.ver{grid-column:1/-1;margin-top:34px;text-align:center;font-size:12px;color:var(--mute)}
+.ver summary{display:inline-block;cursor:pointer;padding:12px 16px;list-style:none}
+.ver summary::-webkit-details-marker{display:none}
+.ver ol{list-style:none;margin:2px auto 0;padding:0;max-width:460px;text-align:start}
+.ver li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;padding:7px 0;border-top:1px solid var(--line);line-height:1.5}
+.ver li b{font-weight:600;color:var(--ink)}
+.tile .tt .n{align-self:flex-start}
+@media(min-width:700px){.tabs{margin-inline:0;padding-inline:0}.tabs button{flex:1 1 0;width:auto;max-width:124px;font-size:14px}.lst{grid-template-columns:1fr}.dl .lst{grid-template-columns:1fr 1fr}}
+@media(min-width:1024px){.dl .lst{grid-template-columns:1fr}.tile{padding:11px;gap:9px}.tile .n{font-size:16.5px}}
+</style>
+<footer class="ver"><details><summary><span class="num" id="verN"></span> · <span id="verD"></span></summary><ol id="verL"></ol></details></footer>
 </div>
 <div class="pv" id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt"><div class="pvh"><button class="pvi" id="pvx" aria-label="Close">✕</button><b id="pvt"></b><button class="pvi pvdl" id="pvd" aria-label="Download PDF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button></div><div class="pvo" id="pvo" hidden><label for="pvs" data-t="pvSize">Photo size</label><select id="pvs"></select></div><div class="pvp" id="pvp"></div></div>
 <div class="sh" id="dsh" hidden role="dialog" aria-modal="true" aria-labelledby="dsht"><div class="shc"><div class="shh"><div><small id="dshk">To pay Mofijul</small><h3 id="dsht" class="num"></h3></div><button id="dshx" aria-label="Close">✕</button></div><div class="dpr"><button class="dpb" id="dpb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-t="dPdf">Download PDF</span></button><button class="dpb dsb" id="dsb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 14v6h14v-6"/></svg><span data-t="dShare">Share link</span></button></div><p class="dpm" id="dpm" aria-live="polite"></p><p class="shs" id="dshs"></p><div id="dshl"></div><div class="shf" id="dshf"></div><div id="dshh"></div></div></div>
@@ -842,7 +900,7 @@ $("pw").textContent=f(sum(EXP,x=>x.t==="Labor"&&x.s==="Paid"));
 $("it").textContent=f(sum(EXP,x=>x.t==="Items"));
 $("sv").textContent=f(sum(EXP,x=>x.t==="Services"));
 const sorted=[...EXP].sort((a,b)=>(b.d||"").localeCompare(a.d||""));
-EXS=sorted;$("l-exp").innerHTML=sorted.map((x,xi)=>`<div class="row er" data-ei="${xi}" tabindex="0" role="button"><h3>${esc(x.desc[L()])}</h3><span class="num amt">${f(x.a)}</span><div class="meta"><span class="pill t-${esc(x.t)}">${esc(t(x.t))}</span><span class="s-${esc(x.s)}">${esc(t(x.s))}</span><span>${esc(fd(x.d))}</span><span class="num">${esc(x.r)}</span></div>${x.n?`<p class="note">${esc(x.n[L()])}</p>`:""}<div class="rc" data-k="e-${esc(x.r)}"></div></div>`).join("");
+paintVer();EXS=sorted;$("l-exp").innerHTML=sorted.map((x,xi)=>`<div class="row er" data-ei="${xi}" tabindex="0" role="button"><span class="hi h-${esc(x.t)}">${/food|breakfast|meal/i.test(x.desc.en)?TI.food:TI[x.t]||TI.Items}</span><h3>${esc(x.desc[L()])}</h3><span class="num amt">${f(x.a)}</span><div class="meta"><span class="pill t-${esc(x.t)}">${esc(t(x.t))}</span><span class="s-${esc(x.s)}">${esc(t(x.s))}</span><span>${esc(fd(x.d))}</span><span class="num">${esc(x.r)}</span></div>${x.n?`<p class="note">${esc(x.n[L()])}</p>`:""}<div class="rc" data-k="e-${esc(x.r)}"></div></div>`).join("");
 $("f-exp").textContent=f(EXP.reduce((s,x)=>s+x.a,0))+" "+t("cur");
 {const rows=ledger().reverse();$("l-st").innerHTML=rows.map(r=>{const n=arecs(r.key).length;return `<tr class="${r.pay?"pay":""}" data-gk="${esc(r.key)}" tabindex="0"><td class="num dt">${esc(r.d||"—")}</td><td class="d">${esc(r.desc)}${n?`<span class="ri">${n>1?n+" ":""}📎</span>`:""}</td><td class="r num ex" data-l="${esc(t("stExp"))}">${r.exp?f(r.exp):""}</td><td class="r num py" data-l="${esc(t("stPay"))}">${r.pay?f(r.pay):""}</td><td data-l="${esc(t("stBal"))}" class="r num bl ${r.bal>0.0005?"pos":r.bal<-0.0005?"neg":""}">${f(Math.abs(r.bal))}${r.bal<-0.0005?" −":""}</td></tr>`}).join("");
 const tE=EXP.reduce((a,x)=>a+x.a,0),tP=paidAll(),b=Math.round((tE-tP)*1000)/1000;
@@ -853,7 +911,7 @@ $("st-bal").innerHTML=`<div><small>${esc(t("payExp"))}</small><span class="num">
 {const tE=EXP.reduce((a,x)=>a+x.a,0),tP=paidAll(),bal=Math.round((tE-tP)*1000)/1000;
 $("l-pay").innerHTML=`<div class="pay"><h3>${esc(t("payT"))}</h3><p class="sub">${esc(t("paySub"))}</p>
 <div class="bal"><div><small>${esc(t("payExp"))}</small><span class="num">${f(tE)}</span></div><div><small>${esc(t("payTr"))}</small><span class="num">${f(tP)}</span></div><div class="${bal===0?"ok":bal>0?"due":""}"><small>${esc(bal===0?t("paySettled"):bal>0?t("payDue"):t("payAdv"))}</small><span class="num">${f(Math.abs(bal))}</span></div></div>
-${PAY.map(p=>`<div class="row"><h3>${esc(p.to[L()])}</h3><span class="num amt">${f(p.a)}</span><div class="meta"><span class="pill t-Labor">${esc(p.via[L()])}</span><span>${esc(fd(p.d))}</span><span class="num">${esc(p.ref)}</span></div><p class="note">${esc(p.n[L()])}</p><div class="rc" data-k="p-${esc(p.ref)}"></div></div>`).join("")}</div>`}
+${PAY.map(p=>`<div class="row"><span class="hi h-pay">${TI.pay}</span><h3>${esc(p.to[L()])}</h3><span class="num amt">${f(p.a)}</span><div class="meta"><span class="pill t-Labor">${esc(p.via[L()])}</span><span>${esc(fd(p.d))}</span><span class="num">${esc(p.ref)}</span></div><p class="note">${esc(p.n[L()])}</p><div class="rc" data-k="p-${esc(p.ref)}"></div></div>`).join("")}</div>`}
 $("c-exp").textContent=EXP.length;$("c-mt").textContent=ids.length;
 $("l-rt").innerHTML=RATES.map(x=>`<tr><td>${esc(x.who[L()])}</td><td class="r num">${f(x.amt)}</td><td>${esc(t(x.per))}</td></tr>`).join("");
 const li=L()==="ar"?1:0;
@@ -875,6 +933,9 @@ const mx=Math.max(...Object.values(by),0);
 $("l-ex").innerHTML=pr?`<div class="box">${G.map(([k,name])=>`<div class="loc"><span>${esc(name[L()])}</span><span class="tr"><i style="width:${mx?by[k]/mx*100:0}%"></i></span><span class="num">${f(by[k])}</span></div>`).join("")}<div class="foot"><span>${esc(t("totalExp"))}</span><span class="num">${f(tot)} ${esc(t("cur"))}</span></div></div>`:`<div class="empty">${esc(t("emptyEx"))}</div>`;
 hero();
 };
+const TI={"food": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21v-7M17 14c-2.500 0-3-2-3-5s1.500-6 3-6z\"/></svg>", "Labor": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 17h18M5 17v-2a7 7 0 0 1 14 0v2M10 8.500V5h4v3.500M10 8.500V12M14 8.500V12\"/></svg>", "Items": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9\"/></svg>", "Services": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h11v10H3zM14 10h4l3 3v3h-7\"/><circle cx=\"7.500\" cy=\"17.500\" r=\"2\"/><circle cx=\"17.500\" cy=\"17.500\" r=\"2\"/></svg>", "pay": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg>"};
+const VLOG=[["2.0", "2026-12-23", "New look: portrait tabs with icons, clearer lists, version history", "مظهر جديد: تبويبات طولية بأيقونات، وقوائم أوضح، وسجل الإصدارات"], ["1.9", "2026-12-23", "Receipts straightened automatically, with a crop editor", "تعديل زوايا الفواتير تلقائياً، مع أداة تعديل القص"], ["1.8", "2026-12-23", "Large expense cards, swipe between them", "بطاقات مصاريف كبيرة والتنقل بينها بالسحب"], ["1.7", "2026-12-22", "Desktop and tablet layouts", "عرض خاص للديسكتوب والتابلت"], ["1.6", "2026-12-21", "Damage report with PDF, share link and photo sizes", "تقرير الأضرار مع PDF ورابط مشاركة وأحجام للصور"], ["1.5", "2026-12-21", "Payment details: PDF, share link and a report per payment", "تفاصيل الدفع: PDF ورابط مشاركة وتقرير لكل دفعة"], ["1.4", "2026-12-18", "Ras Zuwayed added with its own account", "إضافة راس زويد بحساب منفصل"], ["1.3", "2026-12-12", "Amount due card with its unpaid items", "بطاقة المطلوب دفعه مع تفاصيلها"], ["1.2", "2026-12-09", "Excel and PDF reports by date range", "تقارير إكسل و PDF حسب التاريخ"], ["1.1", "2026-12-06", "Account statement and payments", "كشف الحساب والدفعات"], ["1.0", "2026-12-05", "First version of the site", "أول نسخة من الموقع"]];
+const paintVer=()=>{const ar=L()==="ar"?3:2;$("verN").textContent="v"+VLOG[0][0];$("verD").textContent=(ar===3?"آخر تحديث ":"Updated ")+fd(VLOG[0][1]);$("verL").innerHTML=VLOG.map(v=>`<li><b class="num">${v[0]}</b><span>${esc(v[ar])}</span><span class="num">${v[1].slice(8)}/${v[1].slice(5,7)}</span></li>`).join("")};
 let EXS=[];
 const paint=()=>{ids.forEach(id=>{const c=$("c-"+id),d=$("d-"+id);if(document.activeElement!==c)c.value=ST.cost[id]??"";d.checked=!!ST.done[id];$("r-"+id).classList.toggle("done",!!ST.done[id]);c.readOnly=ro;d.disabled=ro});document.querySelectorAll(".rc").forEach(e=>e.innerHTML=recHTML(e.dataset.k));document.querySelectorAll(".pc").forEach(e=>e.innerHTML=phHTML(e.dataset.k));paintMat();totals()};
 const paintMat=()=>{let tot=0,pcs=0,pr=0;matRows().forEach(r=>{$("mq-"+r.c).textContent=r.n;$("mf-"+r.c).innerHTML=r.q.filter(x=>x[2]>0||ST.mq[r.c]&&r.c in ST.mq&&x[0] in ST.mq[r.c]).map(([f,fn,n])=>`<span class="fq${n?"":" z"}"><span class="fn">${esc(fn[L()])}</span>${ro||!canEdit()?`<b class="num">${n}</b>`:`<button data-mm="${r.c}|${f}|-1" aria-label="−">−</button><b class="num">${n}</b><button data-mm="${r.c}|${f}|1" aria-label="+">+</button>`}</span>`).join("")+(ro||!canEdit()?"":`<select class="fq" data-add="${r.c}" aria-label="+"><option value="">+ ${esc(L()==="ar"?"مكان":"Place")}</option>${r.q.filter(x=>!x[2]).map(([f,fn])=>`<option value="${f}">${esc(fn[L()])}</option>`).join("")}</select>`);const ip=$("mp-"+r.c);if(document.activeElement!==ip)ip.value=ST.mp[r.c]??"";ip.readOnly=ro;$("ml-"+r.c).textContent=r.u==null?"—":f(r.tot);tot+=r.tot;pcs+=r.n;if(r.u!=null)pr++});$("mt-tot").textContent=f(tot);$("mt-pcs").textContent=pcs;$("mt-typ").textContent=MAT.length;$("mt-pr").textContent=pr+" / "+MAT.length};
