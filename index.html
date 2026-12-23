@@ -1391,11 +1391,13 @@ const{error}=await sb.auth.signInWithOtp({email:em,options:{emailRedirectTo:loca
 $("lmsg").textContent=error?t("li_fail"):t("li_sent");$("lgo").disabled=false});
 const setRole=async()=>{let admin=false;
 if(session&&sb){try{const{data}=await sb.from("admins").select("email").eq("email",(session.user.email||"").toLowerCase()).maybeSingle();admin=!!data}catch(e){}}
-ro=!admin;canUp=admin;$("acct").classList.toggle("in",!!session);setSync(ro?"ro_note":"s_loaded");paint()};
+ro=!admin;canUp=admin;if(admin&&pend){pend=false;save()}$("acct").classList.toggle("in",!!session);setSync(ro?"ro_note":"s_loaded");paint()};
+let pend=false;const emp=o=>!o||Object.values(o).every(v=>!v||!Object.keys(v).length);
 const load=async()=>{if(!sb){setSync("s_local");return}
 const{data,error}=await sb.from("state").select("data").eq("id",SID).maybeSingle();
 if(error){setSync("s_wait");return}
-if(data&&data.data&&!busy){const b=data.data;ST={cost:{...(b.cost||{})},done:{...(b.done||{})},rec:JSON.parse(JSON.stringify(b.rec||{})),norec:{...(b.norec||{})},mq:JSON.parse(JSON.stringify(b.mq||{})),mp:{...(b.mp||{})},doneAt:{...(b.doneAt||{})},ph:JSON.parse(JSON.stringify(b.ph||{})),crop:JSON.parse(JSON.stringify(b.crop||{}))};try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}paint();buildCrops()}
+if(emp(data&&data.data)&&!emp(ST)){pend=true;if(canUp){pend=false;save()}}
+else if(data&&data.data&&!busy){const b=data.data;ST={cost:{...(b.cost||{})},done:{...(b.done||{})},rec:JSON.parse(JSON.stringify(b.rec||{})),norec:{...(b.norec||{})},mq:JSON.parse(JSON.stringify(b.mq||{})),mp:{...(b.mp||{})},doneAt:{...(b.doneAt||{})},ph:JSON.parse(JSON.stringify(b.ph||{})),crop:JSON.parse(JSON.stringify(b.crop||{}))};try{localStorage.setItem(LS,JSON.stringify(ST))}catch(e){}paint();buildCrops()}
 if(syncKey==="s_load")setSync(ro?"ro_note":"s_loaded")};
 if(sb){db=true;
 sb.auth.getSession().then(({data})=>{session=data.session;setRole();load()});

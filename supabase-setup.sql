@@ -51,3 +51,9 @@ create policy "receipts insert" on storage.objects for insert to authenticated
 drop policy if exists "receipts delete" on storage.objects;
 create policy "receipts delete" on storage.objects for delete to authenticated
   using (bucket_id = 'receipts' and public.is_admin());
+
+-- Table access for the site's roles. RLS above still decides who can do what:
+-- everyone reads state, only admins change it.
+grant select on public.state to anon, authenticated;
+grant insert, update on public.state to authenticated;
+grant select on public.admins to authenticated;
