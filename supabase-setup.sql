@@ -57,3 +57,38 @@ create policy "receipts delete" on storage.objects for delete to authenticated
 grant select on public.state to anon, authenticated;
 grant insert, update on public.state to authenticated;
 grant select on public.admins to authenticated;
+
+-- View counters: how many devices opened each card or section.
+-- Only admins can read them. Visitors can only add 1, through view_hit();
+-- an admin's own opens are not counted.
+create table if not exists public.views (
+  p text not null,
+  k text not null,
+  n integer not null default 0,
+  primary key (p, k)
+);
+alter table public.views enable row level security;
+drop policy if exists "views read" on public.views;
+create policy "views read" on public.views for select to authenticated using (public.is_admin());
+revoke all on public.views from anon, authenticated;
+grant select on public.views to authenticated;
+
+drop function if exists public.view_hit(text, text);
+create function public.view_hit(p_project text, p_key text) returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  if p_project is null or p_key is null
+     or p_project not in ('b1662','rz')
+     or p_key !~ '^((e|p|s|d)-[A-Za-z0-9_-]{1,60}|due)$'
+     or public.is_admin() then
+    return;
+  end if;
+  update public.views set n = n + 1 where p = p_project and k = p_key;
+  if not found then
+    if (select count(*) from public.views) >= 3000 then return; end if;
+    insert into public.views as v (p, k, n) values (p_project, p_key, 1)
+    on conflict (p, k) do update set n = v.n + 1;
+  end if;
+end $$;
+revoke all on function public.view_hit(text, text) from public;
+grant execute on function public.view_hit(text, text) to anon, authenticated;
